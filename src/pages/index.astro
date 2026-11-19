@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import heroImage from "../assets/hero/hero-provisional.webp";
+import heroCocina from "../assets/hero/hero-cocina.webp";
+import heroVertical from "../assets/hero/hero-provisional.webp";
+import heroHorizontal from "../assets/hero/hero-horizontal.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryCard from "../components/CategoryCard.astro";
 import ProductCard from "../components/ProductCard.astro";
@@ -32,144 +34,138 @@ const homeFaqQuestions = [
   "¿Cómo solicito una cotización?",
 ];
 const homeFaqs = FAQS.filter((faq) => homeFaqQuestions.includes(faq.question));
-const quoteUrl = buildWhatsAppUrl("Hola, quisiera consultar sobre equipamiento para mi cocina.");
+const quoteUrl = buildWhatsAppUrl("Hola, quisiera cotizar equipamiento para mi cocina.");
+
+const heroSlides = [{ src: heroCocina }, { src: heroVertical }, { src: heroHorizontal }];
 ---
 
 <BaseLayout
   title="Equipos industriales en acero inoxidable"
-  description="Neveras, vitrinas refrigeradas, freidoras, estufas y soluciones a medida para cocinas profesionales."
+  description="Fabricación y comercialización de equipos en acero inoxidable para restaurantes, cafeterías, panaderías y hoteles."
   noindex
 >
-  <section id="inicio" class="relative isolate overflow-hidden bg-white">
+  <section id="inicio" data-hero class="relative isolate overflow-hidden bg-ink-950">
+    <div class="absolute inset-0 -z-20" data-hero-slides>
+      {heroSlides.map((slide, index) => (
+        <Image
+          src={slide.src}
+          alt=""
+          widths={[800, 1200, 1800]}
+          sizes="100vw"
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : "auto"}
+          class={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${index === 0 ? "opacity-100" : "opacity-0"}`}
+          data-hero-slide
+        />
+      ))}
+    </div>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-brand-50/80 via-white to-steel-50"
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-20% via-ink-950/70 via-45% to-transparent"
     ></div>
-
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
-            Equipamiento industrial en acero inoxidable
-          </p>
-          <h1 class="mt-5 max-w-2xl font-display text-4xl leading-tight font-semibold tracking-tight text-steel-950 text-balance sm:text-5xl lg:text-6xl">
-            Equipos para cocinas profesionales
-          </h1>
-          <p class="mt-6 max-w-xl text-lg leading-8 text-steel-600">
-            Neveras, vitrinas refrigeradas, freidoras, estufas y soluciones a medida para distintas
-            necesidades de refrigeración, cocción y preparación.
-          </p>
-          <div class="mt-9 flex flex-wrap gap-3">
-            <a
-              href={withBase("/productos/")}
-              class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+      <div class="max-w-3xl">
+        <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
+        <h1 class="mt-6 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+          Equipos industriales para cocinas que <span class="text-accent-500">no se detienen</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-steel-300">
+          Fabricación y comercialización de equipos en acero inoxidable para restaurantes,
+          cafeterías, panaderías, hoteles y más.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a
+            href={withBase("/productos/")}
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-4.5 shrink-0">
+              <path
+                d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+            Explorar catálogo
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+              <path
+                d="m7 4 6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </a>
+          <a
+            href={quoteUrl ?? withBase("/contacto/")}
+            target={quoteUrl ? "_blank" : undefined}
+            rel={quoteUrl ? "noopener noreferrer" : undefined}
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-4.5 shrink-0"
             >
-              Explorar catálogo
-            </a>
-            <a
-              href={withBase("/servicios/")}
-              class="inline-flex min-h-12 items-center justify-center rounded-lg border border-steel-200 bg-white px-5 py-3 text-sm font-semibold text-steel-800 transition-colors hover:border-steel-300 hover:bg-steel-50"
-            >
-              Conocer servicios
-            </a>
-          </div>
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
+            </svg>
+            Cotizar por WhatsApp
+          </a>
         </div>
+      </div>
 
-        <div class="relative">
-          <div
-            aria-hidden="true"
-            class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-100 via-brand-50 to-steel-100 sm:-inset-4"
-          ></div>
-          <div class="relative overflow-hidden rounded-2xl border border-white/70 bg-steel-100 shadow-xl ring-1 ring-steel-200/70">
-            <Image
-              src={heroImage}
-              alt="Vitrina vertical panorámica de acero inoxidable fabricada por Industrias Vany"
-              widths={[480, 800, 1200]}
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              loading="eager"
-              fetchpriority="high"
-              class="aspect-[4/3] h-full w-full object-cover"
-            />
-          </div>
-          <div class="absolute bottom-4 left-4 rounded-xl bg-brand-900/95 px-3.5 py-2.5 text-white shadow-lg backdrop-blur">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-200">
-              Fabricación
-            </p>
-            <p class="text-sm font-semibold">Propia</p>
-          </div>
-        </div>
+      <div
+        role="group"
+        aria-label="Imágenes destacadas"
+        class="absolute inset-x-0 bottom-8 z-10 flex items-center justify-center gap-2"
+      >
+        {heroSlides.map((_, index) => (
+          <button
+            type="button"
+            data-hero-dot
+            aria-label={`Mostrar imagen ${index + 1} de ${heroSlides.length}`}
+            aria-current={index === 0 ? "true" : undefined}
+            class={`size-2.5 rounded-full transition-colors ${index === 0 ? "bg-accent-500" : "bg-white/40 hover:bg-white/70"}`}
+          ></button>
+        ))}
       </div>
     </div>
   </section>
 
-  <section aria-label="Datos de confianza" class="border-y border-steel-200 bg-brand-50/70">
-    <div class="mx-auto grid max-w-6xl gap-4 px-4 py-6 sm:grid-cols-3 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-3">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand-700 ring-1 ring-brand-100">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-5">
-            <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"></circle>
-            <path
-              d="M12 7.5V12l3 2"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-display text-lg leading-tight font-semibold text-steel-950">+15 años</p>
-          <p class="text-xs leading-5 text-steel-600">de experiencia</p>
-        </div>
-      </div>
+  <script>
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
 
-      <div class="flex items-center gap-3">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand-700 ring-1 ring-brand-100">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-5">
-            <path
-              d="M12 21s6-5.25 6-10.5a6 6 0 1 0-12 0C6 15.75 12 21 12 21Z"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linejoin="round"
-            ></path>
-            <circle cx="12" cy="10.5" r="2.25" stroke="currentColor" stroke-width="1.5"></circle>
-          </svg>
-        </span>
-        <div>
-          <p class="font-display text-lg leading-tight font-semibold text-steel-950">
-            Cobertura nacional
-          </p>
-          <p class="text-xs leading-5 text-steel-600">Proyectos en toda Colombia</p>
-        </div>
-      </div>
+    if (hero) {
+      const slides = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-slide]"));
+      const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-hero-dot]"));
 
-      <div class="flex items-center gap-3">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-brand-700 ring-1 ring-brand-100">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-5">
-            <path
-              d="M12 3.75 5.25 6v5.25c0 3.9 2.7 7.2 6.75 9 4.05-1.8 6.75-5.1 6.75-9V6L12 3.75Z"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linejoin="round"
-            ></path>
-            <path
-              d="m9 12 2 2 4-4"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-display text-lg leading-tight font-semibold text-steel-950">
-            Garantía de 1 año
-          </p>
-          <p class="text-xs leading-5 text-steel-600">Por defectos de fabricación</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      const showSlide = (activeIndex: number) => {
+        slides.forEach((slide, index) => {
+          const isActive = index === activeIndex;
+          slide.classList.toggle("opacity-100", isActive);
+          slide.classList.toggle("opacity-0", !isActive);
+        });
+
+        dots.forEach((dot, index) => {
+          const isActive = index === activeIndex;
+          dot.classList.toggle("bg-accent-500", isActive);
+          dot.classList.toggle("bg-white/40", !isActive);
+          dot.classList.toggle("hover:bg-white/70", !isActive);
+          if (isActive) {
+            dot.setAttribute("aria-current", "true");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => showSlide(index));
+      });
+    }
+  </script>
 
   <section id="categorias" aria-labelledby="categories-title" class="bg-steel-50">
     <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
