@@ -3,13 +3,15 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getCategoryName, getCoolingTypeName, getProductTypeName } from "../config/catalog";
 import { withBase } from "../lib/paths";
-import { buildWhatsAppUrl } from "../lib/whatsapp";
 
 interface Props {
   product: CollectionEntry<"products">;
+  variant?: "compact" | "detailed";
 }
 
-const { product } = Astro.props;
+const { product, variant = "detailed" } = Astro.props;
+const compact = variant === "compact";
+const Heading = compact ? "h3" : "h2";
 const image = product.data.images[0];
 const categoryName = getCategoryName(product.data.category);
 const productTypeName = getProductTypeName(product.data.productType);
@@ -22,7 +24,6 @@ const searchText = [
   productTypeName,
   ...coolingTypeNames,
 ].join(" ");
-const quoteUrl = buildWhatsAppUrl(`Hola, me interesa cotizar el producto ${product.data.name}.`);
 const detailUrl = withBase(`/productos/${product.id}/`);
 ---
 
@@ -34,15 +35,18 @@ const detailUrl = withBase(`/productos/${product.id}/`);
   data-cooling-types={product.data.coolingTypes.join(" ")}
   class="h-full"
 >
-  <article class="group flex h-full flex-col overflow-hidden rounded-xl border border-steel-200 bg-white transition duration-200 hover:-translate-y-1 hover:border-steel-300 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">
+  <a
+    href={detailUrl}
+    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg motion-reduce:transition-none"
+  >
     <div class="aspect-[4/3] overflow-hidden bg-steel-100">
       {image ? (
         <Image
           src={image.src}
           alt={image.alt}
           widths={[360, 560, 800]}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+          sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
       ) : (
         <div
@@ -56,20 +60,23 @@ const detailUrl = withBase(`/productos/${product.id}/`);
     </div>
 
     <div class="flex flex-1 flex-col p-5">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
+      {!compact && (
+        <span class="text-xs font-semibold tracking-[0.14em] text-accent-600 uppercase">
           {categoryName}
         </span>
-      </div>
+      )}
 
-      <h2 class="mt-2 font-display text-lg font-semibold text-steel-950">
-        <a href={detailUrl} class="hover:text-brand-900">
-          {product.data.name}
-        </a>
-      </h2>
+      <Heading
+        class:list={[
+          "font-display text-lg font-bold tracking-tight text-ink-950 transition-colors group-hover:text-accent-600",
+          !compact && "mt-1",
+        ]}
+      >
+        {product.data.name}
+      </Heading>
       <p class="mt-2 text-sm leading-6 text-steel-600">{product.data.summary}</p>
 
-      {coolingTypeNames.length > 0 && (
+      {!compact && coolingTypeNames.length > 0 && (
         <ul aria-label="Tipos de frío disponibles" class="mt-4 flex flex-wrap gap-2">
           {coolingTypeNames.map((coolingType) => (
             <li class="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-900">
@@ -78,26 +85,6 @@ const detailUrl = withBase(`/productos/${product.id}/`);
           ))}
         </ul>
       )}
-
-      <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-steel-100 pt-4">
-        <span class="text-xs font-medium text-steel-600">Sin precio publicado</span>
-        {quoteUrl ? (
-          <a
-            href={quoteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand-900 underline-offset-4 hover:underline"
-          >
-            Cotizar por WhatsApp
-          </a>
-        ) : import.meta.env.DEV ? (
-          <span class="text-xs font-medium text-steel-500">WhatsApp pendiente</span>
-        ) : null}
-      </div>
-
-      <a href={detailUrl} class="mt-3 text-sm font-semibold text-brand-900 hover:text-brand-700">
-        Ver ficha del producto
-      </a>
     </div>
-  </article>
+  </a>
 </li>
