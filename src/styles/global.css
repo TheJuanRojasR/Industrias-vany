@@ -10,6 +10,17 @@
   --color-brand-700: #1d4ed8;
   --color-brand-900: #0b2a5b;
 
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+
+  --color-ink-900: #111827;
+  --color-ink-950: #0b1220;
+
   --color-steel-50: #f8fafc;
   --color-steel-100: #f1f5f9;
   --color-steel-200: #e2e8f0;
