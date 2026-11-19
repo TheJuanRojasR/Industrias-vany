@@ -4,11 +4,16 @@ import { Image } from "astro:assets";
 import heroCocina from "../assets/hero/hero-cocina.webp";
 import heroVertical from "../assets/hero/hero-provisional.webp";
 import heroHorizontal from "../assets/hero/hero-horizontal.webp";
+import refrigerationImage from "../assets/categories/refrigeracion.webp";
+import cookingImage from "../assets/categories/coccion.webp";
+// Temporary reference photos from the demo catalog until the client sends its own.
+import extractionImage from "../assets/products/demo/campana-extraccion.webp";
+import worktopImage from "../assets/products/demo/meson-acero.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryCard from "../components/CategoryCard.astro";
 import ProductCard from "../components/ProductCard.astro";
 import ServiceCard from "../components/ServiceCard.astro";
-import { PRODUCT_CATEGORIES } from "../config/catalog";
+import { getCategoryName } from "../config/catalog";
 import { FAQS } from "../config/faqs";
 import { SERVICES } from "../config/services";
 import { SITE } from "../config/site";
@@ -37,6 +42,25 @@ const homeFaqs = FAQS.filter((faq) => homeFaqQuestions.includes(faq.question));
 const quoteUrl = buildWhatsAppUrl("Hola, quisiera cotizar equipamiento para mi cocina.");
 
 const heroSlides = [{ src: heroCocina }, { src: heroVertical }, { src: heroHorizontal }];
+
+const homeCategories = [
+  {
+    slug: "refrigeracion",
+    summary: "Neveras verticales, horizontales y vitrinas",
+    image: refrigerationImage,
+  },
+  { slug: "coccion", summary: "Freidoras, estufas y asadores de arepas", image: cookingImage },
+  {
+    slug: "extraccion",
+    summary: "Campanas extractoras para cocinas profesionales",
+    image: extractionImage,
+  },
+  {
+    slug: "mobiliario",
+    summary: "Mesones, estantes y soluciones en acero inoxidable",
+    image: worktopImage,
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -168,23 +192,27 @@ const heroSlides = [{ src: heroCocina }, { src: heroVertical }, { src: heroHoriz
   </script>
 
   <section id="categorias" aria-labelledby="categories-title" class="bg-steel-50">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Catálogo</p>
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="text-center">
+        <p class="text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
+          Nuestras líneas de productos
+        </p>
         <h2
           id="categories-title"
-          class="mt-3 font-display text-3xl font-semibold tracking-tight text-steel-950 sm:text-4xl"
+          class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl lg:text-5xl"
         >
-          Explora por categoría
+          Soluciones completas para tu cocina
         </h2>
-        <p class="mt-3 text-base leading-7 text-steel-600">
-          Encuentra equipos para refrigeración, cocción, extracción y mobiliario.
-        </p>
       </div>
 
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PRODUCT_CATEGORIES.map((category, index) => (
-          <CategoryCard category={category} index={index} />
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {homeCategories.map((category) => (
+          <CategoryCard
+            href={`/categorias/${category.slug}/`}
+            name={getCategoryName(category.slug)}
+            summary={category.summary}
+            image={category.image}
+          />
         ))}
       </ul>
     </div>

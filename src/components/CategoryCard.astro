@@ -1,35 +1,43 @@
 ---
-import type { ProductCategory } from "../config/catalog";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { withBase } from "../lib/paths";
 
 interface Props {
-  category: ProductCategory;
-  index: number;
+  href: string;
+  name: string;
+  summary: string;
+  image: ImageMetadata;
 }
 
-const { category, index } = Astro.props;
-const number = String(index + 1).padStart(2, "0");
-const href = withBase(`/categorias/${category.slug}/`);
+const { href, name, summary, image } = Astro.props;
 ---
 
 <li class="h-full">
   <a
-    href={href}
-    class="group flex h-full flex-col rounded-xl border border-steel-200 bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-steel-300 hover:shadow-md sm:p-6"
+    href={withBase(href)}
+    class="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink-950 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:aspect-square motion-reduce:transition-none"
   >
-    <div class="flex items-center justify-between">
-      <span
-        aria-hidden="true"
-        class="font-display text-3xl font-semibold tracking-tight text-brand-500"
-      >
-        {number}
-      </span>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        class="size-5 text-steel-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-700 motion-reduce:transition-none"
-      >
+    <Image
+      src={image}
+      alt=""
+      widths={[400, 640, 800]}
+      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent"
+    ></div>
+    <div class="absolute inset-x-0 bottom-0 p-5 pr-20">
+      <h3 class="font-display text-xl font-bold tracking-tight text-white">{name}</h3>
+      <p class="mt-1.5 text-sm leading-6 text-steel-300">{summary}</p>
+    </div>
+    <span
+      aria-hidden="true"
+      class="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full border border-white/60 text-white transition-colors group-hover:border-accent-500 group-hover:bg-accent-500 motion-reduce:transition-none"
+    >
+      <svg viewBox="0 0 24 24" fill="none" class="size-5">
         <path
           d="M5 12h14m-6-6 6 6-6 6"
           stroke="currentColor"
@@ -38,12 +46,6 @@ const href = withBase(`/categorias/${category.slug}/`);
           stroke-linejoin="round"
         />
       </svg>
-    </div>
-
-    <h3 class="mt-5 font-display text-xl font-semibold tracking-tight text-steel-950">
-      {category.name}
-    </h3>
-    <p class="mt-2 flex-1 text-sm leading-6 text-steel-600">{category.description}</p>
-    <span class="mt-5 text-sm font-semibold text-brand-900">Ver categoría</span>
+    </span>
   </a>
 </li>
