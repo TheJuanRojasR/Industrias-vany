@@ -12,7 +12,7 @@ import worktopImage from "../assets/products/demo/meson-acero.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryCard from "../components/CategoryCard.astro";
 import ProductCard from "../components/ProductCard.astro";
-import ServiceCard from "../components/ServiceCard.astro";
+import ServiceIcon from "../components/ServiceIcon.astro";
 import { getCategoryName } from "../config/catalog";
 import { FAQS } from "../config/faqs";
 import { SERVICES } from "../config/services";
@@ -25,13 +25,33 @@ const products = await getCollection("products", ({ data }) =>
 );
 const featuredProducts = products.filter((product) => product.data.featured).slice(0, 3);
 
-const homeServiceSlugs = new Set([
-  "fabricacion-a-medida",
-  "instalacion",
-  "mantenimiento",
-  "equipamiento-integral",
-]);
-const homeServices = SERVICES.filter((service) => homeServiceSlugs.has(service.slug));
+const homeServiceHighlights = [
+  {
+    slug: "fabricacion-a-medida",
+    title: "Fabricación a medida",
+    summary: "Adaptamos cada equipo al espacio y necesidad de tu negocio.",
+    icon: "ruler",
+  },
+  {
+    slug: "instalacion",
+    title: "Instalación",
+    summary: "Montaje seguro y profesional de todos nuestros equipos.",
+    icon: "wrench",
+  },
+  {
+    slug: "mantenimiento",
+    title: "Mantenimiento",
+    summary: "Servicio preventivo y correctivo para mayor durabilidad.",
+    icon: "gear",
+  },
+] as const;
+
+const homeServiceLinks = homeServiceHighlights.map((service) => ({
+  ...service,
+  href:
+    SERVICES.find((candidate) => candidate.slug === service.slug)?.detailPage ??
+    `/servicios/#${service.slug}`,
+}));
 
 const homeFaqQuestions = [
   "¿Qué productos ofrecen?",
@@ -259,44 +279,22 @@ const homeCategories = [
     </section>
   )}
 
-  <section
-    id="servicios"
-    aria-labelledby="services-home-title"
-    class="border-t border-steel-200 bg-steel-50"
-  >
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Servicios</p>
-          <h2
-            id="services-home-title"
-            class="mt-3 font-display text-3xl font-semibold tracking-tight text-steel-950 sm:text-4xl"
-          >
-            Acompañamiento en cada etapa
-          </h2>
-          <p class="mt-3 text-base leading-7 text-steel-600">
-            Fabricación, instalación, mantenimiento y equipamiento integral para tu proyecto.
-          </p>
-        </div>
-        <a
-          href={withBase("/servicios/")}
-          class="text-sm font-semibold text-brand-900 hover:text-brand-700"
-        >
-          Ver todos los servicios →
-        </a>
-      </div>
-
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {homeServices.map((service, index) => (
-          <ServiceCard
-            service={service}
-            index={index}
-            href={
-              service.detailPage
-                ? withBase(service.detailPage)
-                : withBase(`/servicios/#${service.slug}`)
-            }
-          />
+  <section id="servicios" aria-label="Servicios" class="bg-white pb-16 sm:pb-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <ul class="grid divide-y divide-white/10 overflow-hidden rounded-2xl bg-ink-950 md:grid-cols-3 md:divide-x md:divide-y-0">
+        {homeServiceLinks.map((service) => (
+          <li>
+            <a
+              href={withBase(service.href)}
+              class="group flex h-full items-start gap-5 p-7 transition-colors hover:bg-white/5 sm:p-8 motion-reduce:transition-none"
+            >
+              <ServiceIcon name={service.icon} />
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">{service.title}</h2>
+                <p class="mt-2 text-sm leading-6 text-steel-300">{service.summary}</p>
+              </div>
+            </a>
+          </li>
         ))}
       </ul>
     </div>
