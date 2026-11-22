@@ -19,7 +19,7 @@ applications:
   - "Uso profesional (ejemplo)"
 warranty: "Garantía pendiente de confirmar."
 images:
-  - src: "../../assets/products/demo/nevera-vertical.webp"
+  - src: "../../assets/products/real/nevera-vertical.webp"
     alt: "Nevera vertical de acero inoxidable"
 ---
 

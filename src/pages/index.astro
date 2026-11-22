@@ -1,14 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import heroCocina from "../assets/hero/hero-cocina.webp";
-import heroVertical from "../assets/hero/hero-provisional.webp";
-import heroHorizontal from "../assets/hero/hero-horizontal.webp";
+import heroKitchen from "../assets/hero/hero-kitchen.webp";
+import heroNevera from "../assets/hero/hero-nevera.webp";
+import heroPlancha from "../assets/hero/hero-plancha.webp";
 import refrigerationImage from "../assets/categories/refrigeracion.webp";
 import cookingImage from "../assets/categories/coccion.webp";
 // Temporary reference photos from the demo catalog until the client sends its own.
-import extractionImage from "../assets/products/demo/campana-extraccion.webp";
-import worktopImage from "../assets/products/demo/meson-acero.webp";
+import mobiliarioImage from "../assets/categories/mobiliario-vitrina.webp";
 import ctaImage from "../assets/cta/cta-cocina.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryCard from "../components/CategoryCard.astro";
@@ -61,7 +60,7 @@ const homeFaqQuestions = [
 const homeFaqs = FAQS.filter((faq) => homeFaqQuestions.includes(faq.question));
 const quoteUrl = buildWhatsAppUrl("Hola, quisiera cotizar equipamiento para mi cocina.");
 
-const heroSlides = [{ src: heroCocina }, { src: heroVertical }, { src: heroHorizontal }];
+const heroSlides = [{ src: heroKitchen }, { src: heroNevera }, { src: heroPlancha }];
 
 const homeCategories = [
   {
@@ -69,16 +68,15 @@ const homeCategories = [
     summary: "Neveras verticales, horizontales y vitrinas",
     image: refrigerationImage,
   },
-  { slug: "coccion", summary: "Freidoras, estufas y asadores de arepas", image: cookingImage },
   {
-    slug: "extraccion",
-    summary: "Campanas extractoras para cocinas profesionales",
-    image: extractionImage,
+    slug: "coccion",
+    summary: "Freidoras, estufas, planchas y asadores de arepas",
+    image: cookingImage,
   },
   {
     slug: "mobiliario",
     summary: "Mesones, estantes y soluciones en acero inoxidable",
-    image: worktopImage,
+    image: mobiliarioImage,
   },
 ] as const;
 ---
@@ -107,10 +105,10 @@ const homeCategories = [
       aria-hidden="true"
       class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-20% via-ink-950/70 via-45% to-transparent"
     ></div>
-    <div class="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 pt-20 pb-24 sm:px-6 sm:pt-24 sm:pb-28 lg:px-8 lg:pt-24 lg:pb-24 2xl:pt-32 2xl:pb-40">
       <div class="max-w-3xl">
         <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
-        <h1 class="mt-6 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+        <h1 class="mt-6 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-5xl lg:text-5xl 2xl:text-6xl">
           Equipos industriales para cocinas que <span class="text-accent-500">no se detienen</span>
         </h1>
         <p class="mt-6 max-w-2xl text-lg leading-8 text-steel-300">
@@ -225,7 +223,7 @@ const homeCategories = [
         </h2>
       </div>
 
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {homeCategories.map((category) => (
           <CategoryCard
             href={`/categorias/${category.slug}/`}
@@ -306,7 +304,7 @@ const homeCategories = [
     class="border-t border-steel-200 bg-steel-50"
   >
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-16">
+      <div class="grid gap-10 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
         <div>
           <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
           <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">

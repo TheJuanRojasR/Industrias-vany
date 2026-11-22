@@ -4,7 +4,7 @@ category: "coccion"
 productType: "estufas"
 summary: "Tipo de producto confirmado; modelo y especificaciones pendientes de validar."
 description: "Registro de ejemplo para probar el catálogo. Reemplazar con la ficha real del cliente."
-featured: false
+featured: true
 draft: false
 sample: true
 specs:
@@ -18,7 +18,7 @@ applications:
   - "Uso profesional (ejemplo)"
 warranty: "Garantía pendiente de confirmar."
 images:
-  - src: "../../assets/products/demo/estufa-industrial.webp"
+  - src: "../../assets/products/real/estufa.webp"
     alt: "Estufa industrial de acero inoxidable"
 ---
 

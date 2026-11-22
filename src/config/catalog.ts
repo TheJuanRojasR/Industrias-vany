@@ -8,12 +8,7 @@ export const PRODUCT_CATEGORIES = [
   {
     slug: "coccion",
     name: "Cocción",
-    description: "Freidoras de alto rendimiento, estufas y asadores de arepas.",
-  },
-  {
-    slug: "extraccion",
-    name: "Extracción",
-    description: "Campanas de extracción para espacios de cocina profesional.",
+    description: "Freidoras de alto rendimiento, estufas, planchas y asadores de arepas.",
   },
   {
     slug: "mobiliario",
@@ -42,8 +37,8 @@ export const PRODUCT_TYPES = [
     category: "coccion",
   },
   { slug: "estufas", name: "Estufas", category: "coccion" },
+  { slug: "planchas", name: "Planchas", category: "coccion" },
   { slug: "asadores-arepas", name: "Asadores de arepas", category: "coccion" },
-  { slug: "campanas-extraccion", name: "Campanas de extracción", category: "extraccion" },
   { slug: "mesones", name: "Mesones", category: "mobiliario" },
 ] as const;
 

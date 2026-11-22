@@ -18,7 +18,7 @@ export const FAQS: readonly FaqItem[] = [
     category: "Productos",
     question: "¿Qué productos ofrecen?",
     answer:
-      "Ofrecemos neveras verticales y horizontales, vitrinas refrigeradas, neveras carniceras y para helado, freidoras de alto rendimiento, estufas, asadores de arepas, campanas de extracción y mesones en acero inoxidable. También realizamos fabricación a medida.",
+      "Ofrecemos neveras verticales y horizontales, vitrinas refrigeradas, neveras carniceras y para helado, freidoras de alto rendimiento, estufas, planchas, asadores de arepas y mesones en acero inoxidable. También realizamos fabricación a medida.",
   },
   {
     category: "Productos",

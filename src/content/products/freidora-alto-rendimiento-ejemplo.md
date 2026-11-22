@@ -4,7 +4,7 @@ category: "coccion"
 productType: "freidoras-alto-rendimiento"
 summary: "Tipo de producto confirmado; modelo y especificaciones pendientes de validar."
 description: "Registro de ejemplo para probar el catálogo. Reemplazar con la ficha real del cliente."
-featured: true
+featured: false
 draft: false
 sample: true
 specs:
