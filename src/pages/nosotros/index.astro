@@ -2,12 +2,12 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
-import heroImage from "../../assets/hero/hero-kitchen.webp";
+import heroImage from "../../assets/nosotros/hero.webp";
 import aboutImage from "../../assets/nosotros/quienes-somos.webp";
-import trabajoRefrigeracion from "../../assets/nosotros/trabajo-refrigeracion.webp";
-import trabajoPlancha from "../../assets/nosotros/trabajo-plancha.webp";
-import trabajoLaGasona from "../../assets/nosotros/trabajo-la-gasona.webp";
-import ctaImage from "../../assets/cta/cta-cocina.webp";
+import trabajoCocina from "../../assets/nosotros/trabajo-cocina.webp";
+import trabajoSoldadura from "../../assets/nosotros/trabajo-soldadura.webp";
+import trabajoMesa from "../../assets/nosotros/trabajo-mesa.webp";
+import ctaImage from "../../assets/nosotros/cta.webp";
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const quoteUrl = buildWhatsAppUrl(
@@ -57,11 +57,11 @@ const differentiators = [
       sizes="100vw"
       loading="eager"
       fetchpriority="high"
-      class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+      class="absolute inset-0 -z-20 h-full w-full object-cover object-[center_35%]"
     />
     <div
       aria-hidden="true"
-      class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/35"
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-20% via-ink-950/75 via-45% to-ink-950/15"
     ></div>
     <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
       <div class="max-w-3xl">
@@ -103,7 +103,7 @@ const differentiators = [
       <div class="overflow-hidden rounded-2xl bg-steel-100">
         <Image
           src={aboutImage}
-          alt="Vitrina refrigerada fabricada por Industrias Vany"
+          alt="Pulido de una superficie de acero inoxidable en el taller de Industrias Vany"
           widths={[600, 900, 1200]}
           sizes="(min-width: 1024px) 45vw, 100vw"
           loading="lazy"
@@ -212,34 +212,34 @@ const differentiators = [
         </h2>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-[1.35fr_1fr]">
+      <div class="grid w-full max-w-3xl gap-4 sm:grid-cols-[2fr_1fr] lg:justify-self-end">
         <div class="min-h-72 overflow-hidden rounded-2xl bg-steel-100">
           <Image
-            src={trabajoRefrigeracion}
-            alt="Nevera de tres puertas fabricada en acero inoxidable"
+            src={trabajoCocina}
+            alt="Cocina industrial equipada con estufas y mesones en acero inoxidable"
             widths={[600, 900, 1200]}
-            sizes="(min-width: 1024px) 35vw, 100vw"
+            sizes="(min-width: 1024px) 40vw, 100vw"
             loading="lazy"
             class="h-full min-h-72 w-full object-cover"
           />
         </div>
-        <div class="grid gap-4">
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-1">
           <div class="overflow-hidden rounded-2xl bg-steel-100">
             <Image
-              src={trabajoPlancha}
-              alt="Plancha industrial fabricada en acero inoxidable"
-              widths={[400, 600, 800]}
-              sizes="(min-width: 1024px) 22vw, 50vw"
+              src={trabajoSoldadura}
+              alt="Soldadura de un equipo en acero inoxidable"
+              widths={[300, 400, 600]}
+              sizes="(min-width: 1024px) 20vw, 50vw"
               loading="lazy"
               class="aspect-[4/3] h-full w-full object-cover"
             />
           </div>
           <div class="overflow-hidden rounded-2xl bg-steel-100">
             <Image
-              src={trabajoLaGasona}
-              alt="Vitrina exhibidora fabricada para el restaurante La Gasóna"
-              widths={[400, 600, 800]}
-              sizes="(min-width: 1024px) 22vw, 50vw"
+              src={trabajoMesa}
+              alt="Mesón de trabajo en acero inoxidable"
+              widths={[300, 400, 600]}
+              sizes="(min-width: 1024px) 20vw, 50vw"
               loading="lazy"
               class="aspect-[4/3] h-full w-full object-cover"
             />
