@@ -1,4 +1,8 @@
 ---
+import { Image } from "astro:assets";
+import equipoProcesoImage from "../../assets/servicios/equipamiento-integral/equipo-proceso.webp";
+import heroImage from "../../assets/servicios/equipamiento-integral/hero-cocina.webp";
+import planificacionImage from "../../assets/servicios/equipamiento-integral/planificacion.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildServiceSchema } from "../../lib/service-schema";
@@ -6,7 +10,10 @@ import { buildWhatsAppUrl } from "../../lib/whatsapp";
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const quoteUrl = buildWhatsAppUrl(
-  "Hola, quisiera consultar por un proyecto de equipamiento integral para una cocina profesional.",
+  "Hola, quisiera cotizar un proyecto de equipamiento integral para una cocina profesional.",
+);
+const adviceUrl = buildWhatsAppUrl(
+  "Hola, necesito asesoría para equipar mi cocina profesional. Quisiera contarles mi idea y el espacio disponible.",
 );
 const serviceSchema = buildServiceSchema({
   name: "Equipamiento integral de cocinas profesionales",
@@ -14,6 +21,69 @@ const serviceSchema = buildServiceSchema({
     "Proyectos completos de equipamiento para cocinas profesionales, desde la definición de necesidades hasta la puesta en marcha.",
   url: canonical.toString(),
 });
+
+const heroFeatures = ["Asesoría y selección", "Equipamiento por áreas", "Coordinación"] as const;
+
+const includes = [
+  {
+    title: "Asesoría y selección",
+    description: "Definimos lo que necesitas para tu operación.",
+  },
+  {
+    title: "Equipos por área",
+    description: "Coordinamos las distintas líneas de producto.",
+  },
+  {
+    title: "Puesta en marcha",
+    description: "Acompañamos la instalación y entrega.",
+  },
+] as const;
+
+const sectors = [
+  {
+    icon: "flame",
+    title: "Restaurantes",
+    description: "Cocción, preparación y refrigeración.",
+  },
+  {
+    icon: "diamond",
+    title: "Panaderías",
+    description: "Áreas de trabajo y producción.",
+  },
+  {
+    icon: "hotel",
+    title: "Hoteles",
+    description: "Soluciones de equipamiento integral.",
+  },
+  {
+    icon: "list",
+    title: "Instituciones",
+    description: "Equipos adaptados a cada operación.",
+  },
+] as const;
+
+const steps = [
+  {
+    number: "01",
+    title: "Analizamos",
+    description: "Conocemos el espacio, la necesidad y el tipo de operación.",
+  },
+  {
+    number: "02",
+    title: "Proponemos",
+    description: "Definimos el equipamiento y sus características.",
+  },
+  {
+    number: "03",
+    title: "Coordinamos",
+    description: "Organizamos las líneas de producto y la instalación.",
+  },
+  {
+    number: "04",
+    title: "Acompañamos",
+    description: "Revisamos la entrega y la puesta en marcha.",
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -22,146 +92,291 @@ const serviceSchema = buildServiceSchema({
   noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <section class="border-b border-steel-200 bg-steel-50">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-      <nav aria-label="Migas de pan" class="text-sm text-steel-500">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li>
-            <a href={withBase("/")} class="hover:text-steel-950">
-              Inicio
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+            <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+            Servicio 01 · Equipamiento integral
+          </p>
+          <h1 class="mt-5 font-display text-4xl leading-[1.04] font-extrabold tracking-tight text-ink-950 sm:text-5xl lg:text-[3.5rem]">
+            Un proyecto
+            <span class="block">completo,</span>
+            <span class="block text-accent-500">bien pensado.</span>
+          </h1>
+          <p class="mt-6 max-w-lg text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
+            Planificamos y coordinamos el equipamiento de tu cocina profesional, desde la idea
+            inicial hasta su puesta en operación.
+          </p>
+          <div class="mt-8">
+            <a
+              href={quoteUrl ?? withBase("/contacto/")}
+              target={quoteUrl ? "_blank" : undefined}
+              rel={quoteUrl ? "noopener noreferrer" : undefined}
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+            >
+              Cotizar mi proyecto
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+                <path
+                  d="m7 4 6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <a href={withBase("/servicios/")} class="hover:text-steel-950">
-              Servicios
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-steel-700">
-            Equipamiento integral
-          </li>
-        </ol>
-      </nav>
+          </div>
+          <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-steel-500 sm:justify-start">
+            {heroFeatures.map((feature, index) => (
+              <li class="flex items-center gap-4">
+                {index > 0 && (
+                  <span aria-hidden="true" class="text-steel-400">
+                    ·
+                  </span>
+                )}
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <p class="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Servicio</p>
-      <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-steel-950 sm:text-5xl">
-        Equipamiento integral
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg">
-        Acompañamos proyectos completos de equipamiento para cocinas profesionales, desde la
-        definición de las necesidades hasta la puesta en marcha.
-      </p>
+        <div class="relative isolate overflow-hidden rounded-2xl bg-steel-100">
+          <Image
+            src={heroImage}
+            alt="Cocina profesional equipada con hornos, estufas y campana en acero inoxidable"
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[3/2] h-full w-full object-cover"
+          />
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid gap-8 lg:grid-cols-2 lg:gap-14">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Alcance</p>
-        <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight text-steel-950 sm:text-3xl">
-          Qué incluye
-        </h2>
-        <ul class="mt-5 space-y-3">
-          {[
-            "Definición del equipamiento según la operación.",
-            "Coordinación de las distintas líneas de producto.",
-            "Instalación y puesta en marcha.",
-            "Acompañamiento durante el proyecto.",
-          ].map((item) => (
-            <li class="flex gap-3 text-sm leading-6 text-steel-700">
-              <span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+  <section aria-labelledby="includes-title" class="bg-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 sm:px-6 sm:pb-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div class="relative isolate order-2 overflow-hidden rounded-2xl bg-steel-100 lg:order-1">
+        <Image
+          src={planificacionImage}
+          alt="Plano de distribución de una cocina profesional con muestras de materiales"
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          loading="lazy"
+          class="aspect-[3/2] h-full w-full object-cover"
+        />
       </div>
 
-      <div class="rounded-xl border border-steel-200 bg-gradient-to-br from-steel-50 via-white to-brand-50 p-6 sm:p-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Sectores</p>
-        <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight text-steel-950">
-          Para distintos tipos de negocio
+      <div class="order-1 lg:order-2">
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+          <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+          Qué incluye
+        </p>
+        <h2
+          id="includes-title"
+          class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl"
+        >
+          Una cocina completa empieza por una buena planificación.
         </h2>
-        <ul class="mt-5 flex flex-wrap gap-2">
-          {[
-            "Restaurantes",
-            "Hoteles",
-            "Panaderías",
-            "Instituciones",
-            "Otros negocios gastronómicos",
-          ].map((sector) => (
-            <li class="rounded-full bg-white px-3 py-1 text-sm text-steel-700 shadow-sm">
-              {sector}
+        <p class="mt-5 max-w-xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
+          Desde la definición de necesidades hasta la puesta en marcha, coordinamos los equipos y
+          cada área de trabajo de tu cocina profesional.
+        </p>
+
+        <ul class="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-steel-200">
+          {includes.map((item, index) => (
+            <li
+              class:list={[
+                "sm:px-5",
+                index === 0 ? "sm:pl-0" : "",
+                index === includes.length - 1 ? "sm:pr-0" : "",
+              ]}
+            >
+              <h3 class="text-sm font-bold text-ink-950">{item.title}</h3>
+              <p class="mt-2 text-[0.8125rem] leading-5 text-steel-600">{item.description}</p>
             </li>
           ))}
         </ul>
       </div>
     </div>
+  </section>
 
-    <section aria-labelledby="process-title" class="mt-12 border-t border-steel-200 pt-10">
-      <h2
-        id="process-title"
-        class="font-display text-2xl font-semibold tracking-tight text-steel-950"
-      >
-        Cómo trabajamos
-      </h2>
-      <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          {
-            title: "Relevamiento",
-            description: "Conocemos el espacio, la operación y las necesidades del proyecto.",
-          },
-          {
-            title: "Propuesta",
-            description: "Definimos el equipamiento y los detalles junto al cliente.",
-          },
-          {
-            title: "Coordinación",
-            description: "Organizamos las líneas de producto y la instalación.",
-          },
-          {
-            title: "Puesta en marcha",
-            description: "Acompañamos la entrega y dejamos el equipamiento listo para operar.",
-          },
-        ].map((step, index) => (
-          <li class="rounded-xl border border-steel-200 bg-white p-5">
-            <p class="font-display text-sm font-semibold text-brand-700">0{index + 1}</p>
-            <h3 class="mt-2 font-display text-lg font-semibold text-steel-950">{step.title}</h3>
-            <p class="mt-2 text-sm leading-6 text-steel-600">{step.description}</p>
+  <section aria-labelledby="sectors-title" class="bg-steel-100">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+          <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+          Soluciones por sector
+        </p>
+        <h2
+          id="sectors-title"
+          class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl"
+        >
+          Para distintos tipos de negocio
+        </h2>
+        <p class="mt-4 text-base leading-7 text-steel-600 sm:text-lg">
+          El equipamiento se define según el espacio, los procesos y la operación.
+        </p>
+      </div>
+
+      <ul class="mt-12 grid gap-10 md:grid-cols-4 md:gap-0 md:divide-x md:divide-steel-300/60">
+        {sectors.map((sector, index) => (
+          <li
+            class:list={[
+              "flex flex-col items-center text-center md:px-6",
+              index === 0 ? "md:pl-0" : "",
+              index === sectors.length - 1 ? "md:pr-0" : "",
+            ]}
+          >
+            {sector.icon === "flame" && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-8 text-accent-500"
+              >
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z" />
+              </svg>
+            )}
+            {sector.icon === "diamond" && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-8 text-accent-500"
+              >
+                <path d="M12 3.5 20.5 12 12 20.5 3.5 12 12 3.5Z" />
+                <circle cx="12" cy="12" r="1.5" />
+              </svg>
+            )}
+            {sector.icon === "hotel" && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-8 text-accent-500"
+              >
+                <path d="M3.5 10.5 12 3.5l8.5 7" />
+                <path d="M5.5 9v11h13V9" />
+                <path d="M10 20v-4.5h4V20" />
+              </svg>
+            )}
+            {sector.icon === "list" && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-8 text-accent-500"
+              >
+                <rect x="4.5" y="4.5" width="15" height="15" rx="1.5" />
+                <path d="M8 9h8M8 12h8M8 15h5" />
+              </svg>
+            )}
+            <h3 class="mt-4 text-base font-bold text-ink-950">{sector.title}</h3>
+            <p class="mt-2 text-sm leading-6 text-steel-600">{sector.description}</p>
           </li>
         ))}
-      </ol>
-    </section>
+      </ul>
+    </div>
+  </section>
 
-    <div class="mt-10 rounded-xl border border-steel-200 bg-white p-6 sm:p-8">
-      <h2 class="font-display text-xl font-semibold text-steel-950">
-        ¿Estás equipando una cocina?
-      </h2>
-      <p class="mt-2 max-w-2xl text-sm leading-6 text-steel-600">
-        Contanos qué tipo de negocio tienes, el espacio disponible y qué necesitas equipar. Sin
-        precios publicados: cada proyecto se cotiza según el caso.
-      </p>
-      <div class="mt-5 flex flex-wrap items-center gap-3">
-        {quoteUrl ? (
-          <a
-            href={quoteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-          >
-            Consultar por WhatsApp
-          </a>
-        ) : import.meta.env.DEV ? (
-          <span class="rounded-lg bg-steel-100 px-4 py-3 text-sm font-medium text-steel-600">
-            WhatsApp pendiente de configurar
-          </span>
-        ) : null}
-        <a
-          href={withBase("/servicios/")}
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-steel-200 bg-white px-5 py-3 text-sm font-semibold text-steel-800 transition-colors hover:bg-steel-50"
+  <section aria-labelledby="process-title" class="bg-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div>
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+          <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+          Cómo trabajamos
+        </p>
+        <h2
+          id="process-title"
+          class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl"
         >
-          Volver a Servicios
-        </a>
+          Del proyecto a la operación
+        </h2>
+        <p class="mt-5 max-w-xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
+          Un proceso organizado para que cada decisión tenga sentido.
+        </p>
+
+        <ol class="mt-8 divide-y divide-steel-200">
+          {steps.map((step) => (
+            <li class="flex gap-4 py-4 first:pt-0 last:pb-0">
+              <span
+                aria-hidden="true"
+                class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-accent-50 font-display text-xs font-bold text-accent-600"
+              >
+                {step.number}
+              </span>
+              <div>
+                <h3 class="text-base font-semibold text-ink-950">{step.title}</h3>
+                <p class="mt-1 text-sm leading-6 text-steel-600">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="relative isolate overflow-hidden rounded-2xl bg-steel-100">
+        <Image
+          src={equipoProcesoImage}
+          alt="Equipamiento de cocina profesional con estufa, hornos y freidoras"
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          loading="lazy"
+          class="aspect-[3/2] h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white pb-16 sm:pb-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-ink-950 px-6 py-10 sm:px-10 sm:py-12">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Tu nueva cocina comienza aquí
+            </h2>
+            <p class="mt-2 text-sm leading-6 text-steel-300 sm:text-base">
+              Cuéntanos tu idea, el espacio y lo que necesitas equipar.
+            </p>
+          </div>
+          <a
+            href={adviceUrl ?? withBase("/contacto/")}
+            target={adviceUrl ? "_blank" : undefined}
+            rel={adviceUrl ? "noopener noreferrer" : undefined}
+            class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+          >
+            Solicitar asesoría
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+              <path
+                d="m7 4 6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
