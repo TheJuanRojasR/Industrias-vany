@@ -1,4 +1,10 @@
 ---
+import { Image } from "astro:assets";
+import detalleImage from "../../assets/servicios/fabricacion-a-medida/detalle-acero.webp";
+import equiposImage from "../../assets/servicios/fabricacion-a-medida/equipo-campana.webp";
+import heroImage from "../../assets/servicios/fabricacion-a-medida/hero-soldadura.webp";
+import estructurasImage from "../../assets/servicios/fabricacion-a-medida/mesones-estructuras.webp";
+import mobiliarioImage from "../../assets/servicios/fabricacion-a-medida/mobiliario-personalizado.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildServiceSchema } from "../../lib/service-schema";
@@ -8,176 +14,317 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const quoteUrl = buildWhatsAppUrl(
   "Hola, quisiera consultar por un proyecto de fabricación a medida en acero inoxidable.",
 );
+const projectUrl = buildWhatsAppUrl(
+  "Hola, necesito un equipo a medida. Quisiera enviar mi idea y las medidas aproximadas para revisar el proyecto.",
+);
 const serviceSchema = buildServiceSchema({
   name: "Fabricación a medida en acero inoxidable",
   description:
     "Diseño y fabricación de equipos, muebles y estructuras en acero inoxidable según las medidas y necesidades de cada proyecto.",
   url: canonical.toString(),
 });
+
+const heroFeatures = ["Diseño por medidas", "Corte y doblez", "Acabados"] as const;
+
+const capabilities = [
+  {
+    title: "Equipos de acero inoxidable",
+    description: "Soluciones para distintas áreas de una cocina profesional.",
+    image: equiposImage,
+    alt: "Campana extractora de acero inoxidable para cocina profesional",
+  },
+  {
+    title: "Mesones y estructuras",
+    description: "Superficies de trabajo, soportes y piezas a medida.",
+    image: estructurasImage,
+    alt: "Estructuras y mesones de acero inoxidable fabricados a medida",
+  },
+  {
+    title: "Mobiliario personalizado",
+    description: "Fabricación según medidas y necesidades del espacio.",
+    image: mobiliarioImage,
+    alt: "Cocina profesional equipada con mobiliario en acero inoxidable",
+  },
+] as const;
+
+const craftHighlights = [
+  "Soldadura en acero inoxidable",
+  "Corte y doblez de piezas",
+  "Acabados adecuados para el uso previsto",
+] as const;
+
+const projectSteps = [
+  {
+    number: "01",
+    title: "Comparte tu necesidad",
+    description: "Indícanos qué equipo o estructura necesitas.",
+  },
+  {
+    number: "02",
+    title: "Envíanos las medidas",
+    description: "Incluye dimensiones aproximadas, espacio o referencias.",
+  },
+  {
+    number: "03",
+    title: "Definimos los detalles",
+    description: "Revisamos características, acabados y alcance antes de cotizar.",
+  },
+] as const;
 ---
 
 <BaseLayout
   title="Fabricación a medida"
-  description="Fabricación de equipos, muebles y estructuras en acero inoxidable según las medidas y necesidades de cada proyecto."
+  description="Fabricación de equipos, mobiliario y estructuras en acero inoxidable definidos según tus medidas y necesidades."
   noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <section class="border-b border-steel-200 bg-steel-50">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-      <nav aria-label="Migas de pan" class="text-sm text-steel-500">
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <nav aria-label="Migas de pan" class="text-xs text-steel-500 lg:pl-[calc(50%+2rem)]">
         <ol class="flex flex-wrap items-center gap-2">
           <li>
-            <a href={withBase("/")} class="hover:text-steel-950">
+            <a href={withBase("/")} class="transition-colors hover:text-steel-950">
               Inicio
             </a>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <a href={withBase("/servicios/")} class="hover:text-steel-950">
+            <a href={withBase("/servicios/")} class="transition-colors hover:text-steel-950">
               Servicios
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-steel-700">
+          <li aria-current="page" class="text-steel-600">
             Fabricación a medida
           </li>
         </ol>
       </nav>
 
-      <p class="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Servicio</p>
-      <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-steel-950 sm:text-5xl">
-        Fabricación a medida
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg">
-        Diseñamos y fabricamos equipamiento en acero inoxidable adaptado al espacio, a la operación
-        y a las necesidades de cada proyecto.
-      </p>
+      <div class="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class="overflow-hidden rounded-2xl bg-steel-100">
+          <Image
+            src={heroImage}
+            alt="Soldador de Industrias Vany trabajando en una pieza de acero inoxidable"
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/3] h-full w-full object-cover"
+          />
+        </div>
+
+        <div>
+          <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+            <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+            Servicio 02 · Fabricación a medida
+          </p>
+          <h1 class="mt-5 font-display text-4xl leading-[1.04] font-extrabold tracking-tight text-ink-950 sm:text-5xl lg:text-[3.5rem]">
+            Fabricamos lo que
+            <span class="block text-accent-500">tu espacio</span>
+            <span class="block text-accent-500">necesita.</span>
+          </h1>
+          <p class="mt-6 max-w-lg text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
+            Equipos, mobiliario y estructuras en acero inoxidable definidos según tus medidas y
+            necesidades.
+          </p>
+          <div class="mt-8">
+            <a
+              href={quoteUrl ?? withBase("/contacto/")}
+              target={quoteUrl ? "_blank" : undefined}
+              rel={quoteUrl ? "noopener noreferrer" : undefined}
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+            >
+              Consultar fabricación
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+                <path
+                  d="m7 4 6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+          <ul class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-steel-500">
+            {heroFeatures.map((feature, index) => (
+              <li class="flex items-center gap-4">
+                {feature}
+                {index < heroFeatures.length - 1 && (
+                  <span aria-hidden="true" class="text-steel-400">
+                    ·
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid gap-8 lg:grid-cols-2 lg:gap-14">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Alcance</p>
-        <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight text-steel-950 sm:text-3xl">
+  <section aria-labelledby="capabilities-title" class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+      <div class="mx-auto max-w-5xl text-center">
+        <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+          <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
           Qué podemos fabricar
+        </p>
+        <h2
+          id="capabilities-title"
+          class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl lg:text-[2.75rem]"
+        >
+          Soluciones que se adaptan a tu espacio
         </h2>
-        <ul class="mt-5 space-y-3">
-          {[
-            "Equipos y muebles en acero inoxidable.",
-            "Mesones, soportes y estructuras.",
-            "Piezas y soluciones según medidas.",
-            "Trabajos de soldadura, corte y doblez.",
-          ].map((item) => (
-            <li class="flex gap-3 text-sm leading-6 text-steel-700">
-              <span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500" />
-              <span>{item}</span>
+        <p class="mt-4 text-base leading-7 text-steel-600 sm:text-lg">
+          Cada pieza se define según su uso, dimensiones y características necesarias.
+        </p>
+      </div>
+
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {capabilities.map((capability) => (
+          <li>
+            <article class="group h-full overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none">
+              <div class="p-3">
+                <div class="overflow-hidden rounded-xl bg-steel-100">
+                  <Image
+                    src={capability.image}
+                    alt={capability.alt}
+                    widths={[400, 600, 800]}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    loading="lazy"
+                    class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+                  />
+                </div>
+              </div>
+              <div class="px-5 pt-2 pb-6">
+                <h3 class="font-display text-lg font-bold text-ink-950">{capability.title}</h3>
+                <p class="mt-2 text-sm leading-6 text-steel-600">{capability.description}</p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="craft-title" class="bg-steel-100">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
+      <div class="overflow-hidden rounded-2xl bg-white">
+        <Image
+          src={detalleImage}
+          alt="Estufa industrial de acero inoxidable con detalles de fabricación"
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          loading="lazy"
+          class="aspect-[4/3] h-full w-full object-cover"
+        />
+      </div>
+
+      <div>
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+          <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+          Nuestro trabajo en acero
+        </p>
+        <h2
+          id="craft-title"
+          class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl lg:text-[2.75rem]"
+        >
+          La precisión está en los detalles.
+        </h2>
+        <p class="mt-5 max-w-lg text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
+          Revisamos medidas, materiales y terminaciones con el cliente antes de fabricar. Trabajamos
+          el acero inoxidable para lograr piezas funcionales y fáciles de mantener.
+        </p>
+        <ul class="mt-7 space-y-3">
+          {craftHighlights.map((highlight) => (
+            <li class="flex items-start gap-3 text-sm leading-6 text-steel-700 sm:text-base">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                class="mt-1 size-4 shrink-0 text-accent-500"
+              >
+                <path
+                  d="m4.5 10.5 3.5 3.5 7.5-7.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              {highlight}
             </li>
           ))}
         </ul>
       </div>
-
-      <div class="rounded-xl border border-steel-200 bg-gradient-to-br from-steel-50 via-white to-brand-50 p-6 sm:p-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
-          Materiales y terminaciones
-        </p>
-        <h2 class="mt-3 font-display text-2xl font-semibold tracking-tight text-steel-950">
-          Acero para uso profesional
-        </h2>
-        <p class="mt-3 text-sm leading-6 text-steel-600">
-          Trabajamos con acero inoxidable y definimos las terminaciones según el uso del equipo y
-          las necesidades de limpieza de cada espacio.
-        </p>
-        <p class="mt-4 text-sm leading-6 text-steel-600">
-          Cada proyecto se revisa con el cliente antes de fabricar para confirmar medidas,
-          materiales y detalles.
-        </p>
-      </div>
     </div>
+  </section>
 
-    <section aria-labelledby="process-title" class="mt-12 border-t border-steel-200 pt-10">
+  <section aria-labelledby="start-title" class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+        <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
+        Cómo iniciar tu proyecto
+      </p>
       <h2
-        id="process-title"
-        class="font-display text-2xl font-semibold tracking-tight text-steel-950"
+        id="start-title"
+        class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl lg:text-[2.75rem]"
       >
-        Cómo trabajamos
+        De tu idea a una propuesta de fabricación
       </h2>
-      <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          {
-            title: "Relevamiento",
-            description: "Revisamos el espacio, las medidas y la necesidad del proyecto.",
-          },
-          {
-            title: "Diseño",
-            description: "Definimos la propuesta y los detalles junto al cliente.",
-          },
-          {
-            title: "Fabricación",
-            description: "Producimos el equipamiento en acero inoxidable.",
-          },
-          {
-            title: "Entrega",
-            description: "Coordinamos la entrega y la instalación según el alcance.",
-          },
-        ].map((step, index) => (
-          <li class="rounded-xl border border-steel-200 bg-white p-5">
-            <p class="font-display text-sm font-semibold text-brand-700">0{index + 1}</p>
-            <h3 class="mt-2 font-display text-lg font-semibold text-steel-950">{step.title}</h3>
-            <p class="mt-2 text-sm leading-6 text-steel-600">{step.description}</p>
+
+      <ol class="mt-12 grid gap-8 md:grid-cols-3 lg:gap-10">
+        {projectSteps.map((step) => (
+          <li class="border-t-2 border-accent-500 pt-5">
+            <h3 class="font-display text-base font-bold text-ink-950">
+              {step.number}
+              <span aria-hidden="true" class="px-1.5">
+                ·
+              </span>
+              {step.title}
+            </h3>
+            <p class="mt-3 text-sm leading-6 text-steel-600">{step.description}</p>
           </li>
         ))}
       </ol>
-    </section>
+    </div>
+  </section>
 
-    {import.meta.env.DEV && (
-      <section aria-labelledby="projects-title" class="mt-12 border-t border-steel-200 pt-10">
-        <h2
-          id="projects-title"
-          class="font-display text-2xl font-semibold tracking-tight text-steel-950"
-        >
-          Proyectos a medida
-        </h2>
-        <div class="mt-5 rounded-xl border border-dashed border-steel-300 bg-steel-50 px-6 py-14 text-center">
-          <p class="font-display text-lg font-semibold text-steel-950">
-            Galería de proyectos en preparación
-          </p>
-          <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-steel-600">
-            Las fotos de trabajos realizados se agregarán cuando el cliente las entregue.
-          </p>
-        </div>
-      </section>
-    )}
-
-    <div class="mt-10 rounded-xl border border-steel-200 bg-white p-6 sm:p-8">
-      <h2 class="font-display text-xl font-semibold text-steel-950">
-        ¿Tienes un proyecto en mente?
-      </h2>
-      <p class="mt-2 max-w-2xl text-sm leading-6 text-steel-600">
-        Contanos qué necesitas fabricar, el espacio disponible y las medidas aproximadas. Sin
-        precios publicados: cada proyecto se cotiza según el caso.
-      </p>
-      <div class="mt-5 flex flex-wrap items-center gap-3">
-        {quoteUrl ? (
+  <section class="bg-white pb-16 sm:pb-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="relative isolate overflow-hidden rounded-2xl bg-ink-950">
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute right-0 bottom-0 h-24 w-36 bg-accent-500 [clip-path:polygon(100%_0,100%_100%,0_100%)] sm:h-28 sm:w-44"
+        ></span>
+        <div class="relative flex flex-col gap-6 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              ¿Necesitas un equipo a medida?
+            </h2>
+            <p class="mt-2 text-sm leading-6 text-steel-300 sm:text-base">
+              Envíanos tu idea y las medidas aproximadas para revisar tu proyecto.
+            </p>
+          </div>
           <a
-            href={quoteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            href={projectUrl ?? withBase("/contacto/")}
+            target={projectUrl ? "_blank" : undefined}
+            rel={projectUrl ? "noopener noreferrer" : undefined}
+            class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
           >
-            Consultar por WhatsApp
+            Solicitar cotización
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+              <path
+                d="m7 4 6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </a>
-        ) : import.meta.env.DEV ? (
-          <span class="rounded-lg bg-steel-100 px-4 py-3 text-sm font-medium text-steel-600">
-            WhatsApp pendiente de configurar
-          </span>
-        ) : null}
-        <a
-          href={withBase("/servicios/")}
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-steel-200 bg-white px-5 py-3 text-sm font-semibold text-steel-800 transition-colors hover:bg-steel-50"
-        >
-          Volver a Servicios
-        </a>
+        </div>
       </div>
     </div>
   </section>
