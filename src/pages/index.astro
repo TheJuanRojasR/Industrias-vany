@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import heroKitchen from "../assets/hero/hero-kitchen.webp";
 import heroNevera from "../assets/hero/hero-nevera.webp";
-import heroPlancha from "../assets/hero/hero-plancha.webp";
+import heroTaller from "../assets/hero/hero-taller.webp";
 import refrigerationImage from "../assets/categories/refrigeracion.webp";
 import cookingImage from "../assets/categories/coccion.webp";
 // Temporary reference photos from the demo catalog until the client sends its own.
@@ -60,7 +60,11 @@ const homeFaqQuestions = [
 const homeFaqs = FAQS.filter((faq) => homeFaqQuestions.includes(faq.question));
 const quoteUrl = buildWhatsAppUrl("Hola, quisiera cotizar equipamiento para mi cocina.");
 
-const heroSlides = [{ src: heroKitchen }, { src: heroNevera }, { src: heroPlancha }];
+const heroSlides = [
+  { src: heroKitchen, position: "object-center" },
+  { src: heroNevera, position: "object-center" },
+  { src: heroTaller, position: "object-[center_35%]" },
+];
 
 const homeCategories = [
   {
@@ -96,7 +100,7 @@ const homeCategories = [
           sizes="100vw"
           loading={index === 0 ? "eager" : "lazy"}
           fetchpriority={index === 0 ? "high" : "auto"}
-          class={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${index === 0 ? "opacity-100" : "opacity-0"}`}
+          class={`absolute inset-0 h-full w-full object-cover ${slide.position} transition-opacity duration-700 motion-reduce:transition-none ${index === 0 ? "opacity-100" : "opacity-0"}`}
           data-hero-slide
         />
       ))}
@@ -182,8 +186,14 @@ const homeCategories = [
     if (hero) {
       const slides = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-slide]"));
       const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-hero-dot]"));
+      const AUTOPLAY_DELAY = 6000;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let currentIndex = 0;
+      let autoplayTimer: number | undefined;
 
       const showSlide = (activeIndex: number) => {
+        currentIndex = activeIndex;
+
         slides.forEach((slide, index) => {
           const isActive = index === activeIndex;
           slide.classList.toggle("opacity-100", isActive);
@@ -203,9 +213,46 @@ const homeCategories = [
         });
       };
 
+      const stopAutoplay = () => {
+        if (autoplayTimer !== undefined) {
+          window.clearInterval(autoplayTimer);
+          autoplayTimer = undefined;
+        }
+      };
+
+      const startAutoplay = () => {
+        stopAutoplay();
+
+        if (reduceMotion.matches) {
+          return;
+        }
+
+        autoplayTimer = window.setInterval(() => {
+          showSlide((currentIndex + 1) % slides.length);
+        }, AUTOPLAY_DELAY);
+      };
+
       dots.forEach((dot, index) => {
-        dot.addEventListener("click", () => showSlide(index));
+        dot.addEventListener("click", () => {
+          showSlide(index);
+          startAutoplay();
+        });
       });
+
+      hero.addEventListener("pointerenter", stopAutoplay);
+      hero.addEventListener("pointerleave", startAutoplay);
+      hero.addEventListener("focusin", stopAutoplay);
+      hero.addEventListener("focusout", startAutoplay);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      startAutoplay();
     }
   </script>
 
