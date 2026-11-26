@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import detalleImage from "../../assets/servicios/fabricacion-a-medida/detalle-acero.webp";
-import equiposImage from "../../assets/servicios/fabricacion-a-medida/equipo-campana.webp";
+import equiposImage from "../../assets/servicios/fabricacion-a-medida/equipo-nevera.webp";
 import heroImage from "../../assets/servicios/fabricacion-a-medida/hero-soldadura.webp";
 import estructurasImage from "../../assets/servicios/fabricacion-a-medida/mesones-estructuras.webp";
-import mobiliarioImage from "../../assets/servicios/fabricacion-a-medida/mobiliario-personalizado.webp";
+import mobiliarioImage from "../../assets/servicios/fabricacion-a-medida/mobiliario-vitrina.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildServiceSchema } from "../../lib/service-schema";
@@ -31,7 +31,7 @@ const capabilities = [
     title: "Equipos de acero inoxidable",
     description: "Soluciones para distintas áreas de una cocina profesional.",
     image: equiposImage,
-    alt: "Campana extractora de acero inoxidable para cocina profesional",
+    alt: "Nevera industrial de acero inoxidable de tres puertas para cocina profesional",
   },
   {
     title: "Mesones y estructuras",
@@ -43,7 +43,7 @@ const capabilities = [
     title: "Mobiliario personalizado",
     description: "Fabricación según medidas y necesidades del espacio.",
     image: mobiliarioImage,
-    alt: "Cocina profesional equipada con mobiliario en acero inoxidable",
+    alt: "Vitrina de postres con base de madera personalizada",
   },
 ] as const;
 
@@ -80,27 +80,7 @@ const projectSteps = [
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="bg-white">
     <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
-      <nav aria-label="Migas de pan" class="text-xs text-steel-500 lg:pl-[calc(50%+2rem)]">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li>
-            <a href={withBase("/")} class="transition-colors hover:text-steel-950">
-              Inicio
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <a href={withBase("/servicios/")} class="transition-colors hover:text-steel-950">
-              Servicios
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-steel-600">
-            Fabricación a medida
-          </li>
-        </ol>
-      </nav>
-
-      <div class="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="overflow-hidden rounded-2xl bg-steel-100">
           <Image
             src={heroImage}
@@ -294,10 +274,6 @@ const projectSteps = [
   <section class="bg-white pb-16 sm:pb-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="relative isolate overflow-hidden rounded-2xl bg-ink-950">
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute right-0 bottom-0 h-24 w-36 bg-accent-500 [clip-path:polygon(100%_0,100%_100%,0_100%)] sm:h-28 sm:w-44"
-        ></span>
         <div class="relative flex flex-col gap-6 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div class="max-w-2xl">
             <h2 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
