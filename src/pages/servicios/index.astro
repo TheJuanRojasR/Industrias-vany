@@ -1,14 +1,21 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import equipamientoImage from "../../assets/servicios/equipamiento-integral.png";
+import fabricacionImage from "../../assets/servicios/fabricacion-a-medida.png";
+import instalacionImage from "../../assets/servicios/instalacion-entrega.png";
+import mantenimientoImage from "../../assets/servicios/mantenimiento-soporte.png";
 import { withBase } from "../../lib/paths";
-import ServiceCard from "../../components/ServiceCard.astro";
-import { SERVICES } from "../../config/services";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import { buildServiceSchema } from "../../lib/service-schema";
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
-const quoteUrl = buildWhatsAppUrl(
-  "Hola, quisiera información sobre los servicios de Industrias Vany.",
+const heroQuoteUrl = buildWhatsAppUrl(
+  "Hola, quisiera conversar sobre mi proyecto de equipamiento.",
+);
+const finalQuoteUrl = buildWhatsAppUrl("Hola, quisiera consultar por equipamiento para mi cocina.");
+const instalacionQuoteUrl = buildWhatsAppUrl(
+  "Hola, quisiera información sobre el servicio de instalación y entrega.",
 );
 const serviceSchema = buildServiceSchema({
   name: "Servicios de equipamiento industrial",
@@ -16,114 +23,264 @@ const serviceSchema = buildServiceSchema({
     "Fabricación, instalación, mantenimiento y equipamiento integral de cocinas profesionales.",
   url: canonical.toString(),
 });
+
+const quickLinks = [
+  { id: "equipamiento-integral", number: "01", label: "Equipamiento" },
+  { id: "fabricacion-a-medida", number: "02", label: "Fabricación" },
+  { id: "instalacion", number: "03", label: "Instalación" },
+  { id: "mantenimiento", number: "04", label: "Mantenimiento" },
+] as const;
+
+const serviceRows = [
+  {
+    id: "equipamiento-integral",
+    number: "01",
+    title: "Equipamiento integral",
+    description: "Planificamos y equipamos tu cocina con soluciones completas y de alta calidad.",
+    bullets: ["Asesoría y diseño", "Selección de equipos", "Coordinación"],
+    href: withBase("/servicios/equipamiento-integral/"),
+    external: false,
+    image: equipamientoImage,
+    alt: "Cocina industrial equipada con hornos, estufas y campana extractora en acero inoxidable",
+  },
+  {
+    id: "fabricacion-a-medida",
+    number: "02",
+    title: "Fabricación a medida",
+    description: "Creamos equipos y mobiliario en acero inoxidable adaptados a tus necesidades.",
+    bullets: ["Equipos personalizados", "Soldadura, corte y doblez"],
+    href: withBase("/servicios/fabricacion-a-medida/"),
+    external: false,
+    image: fabricacionImage,
+    alt: "Soldadura de una mesa de acero inoxidable en el taller",
+  },
+  {
+    id: "instalacion",
+    number: "03",
+    title: "Instalación y entrega",
+    description:
+      "Nos encargamos de la instalación y puesta en marcha de tus equipos, con total confianza.",
+    bullets: ["Transporte y entrega", "Instalación y puesta en marcha", "Capacitación"],
+    href: instalacionQuoteUrl ?? withBase("/contacto/"),
+    external: Boolean(instalacionQuoteUrl),
+    image: instalacionImage,
+    alt: "Técnicos instalando una cocina profesional en acero inoxidable",
+  },
+  {
+    id: "mantenimiento",
+    number: "04",
+    title: "Mantenimiento y soporte",
+    description:
+      "Mantenemos tus equipos en óptimas condiciones para que tu negocio nunca se detenga.",
+    bullets: ["Preventivo y correctivo", "Atención de fallas", "Repuestos"],
+    href: withBase("/servicios/mantenimiento/"),
+    external: false,
+    image: mantenimientoImage,
+    alt: "Mantenimiento del sistema eléctrico de un horno industrial",
+  },
+] as const;
 ---
 
 <BaseLayout
   title="Servicios"
-  description="Fabricación a medida, instalación, mantenimiento preventivo y correctivo, asesoría, equipamiento integral, repuestos, transporte, capacitación y trabajos en acero inoxidable."
+  description="Equipamiento integral, fabricación a medida, instalación y mantenimiento de cocinas profesionales en acero inoxidable."
   noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <section class="border-b border-steel-200 bg-steel-50">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-      <nav aria-label="Migas de pan" class="text-sm text-steel-500">
-        <ol class="flex items-center gap-2">
-          <li>
-            <a href={withBase("/")} class="hover:text-steel-950">
-              Inicio
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-steel-700">
-            Servicios
-          </li>
-        </ol>
-      </nav>
-
-      <p class="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Servicios</p>
-      <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-steel-950 sm:text-5xl">
-        Acompañamiento para equipar tu cocina profesional
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg">
-        Fabricación, instalación, mantenimiento y equipamiento integral en acero inoxidable.
-        Consultanos por el servicio que necesitas.
+  <section class="relative isolate overflow-hidden border-b border-steel-200 bg-white sm:flex sm:min-h-[491px] sm:items-center lg:min-h-[561px]">
+    <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-16">
+      <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
+      <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
+        Servicios
       </p>
+      <h1 class="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-ink-950 text-balance sm:text-5xl lg:text-6xl">
+        Soluciones para cada etapa de tu cocina profesional
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
+        Diseñamos, fabricamos, instalamos y acompañamos tus proyectos de equipamiento industrial en
+        acero inoxidable.
+      </p>
+      <a
+        href={heroQuoteUrl ?? withBase("/contacto/")}
+        target={heroQuoteUrl ? "_blank" : undefined}
+        rel={heroQuoteUrl ? "noopener noreferrer" : undefined}
+        class="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+      >
+        Hablemos de tu proyecto
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+          <path
+            d="m7 4 6 6-6 6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
     </div>
   </section>
 
-  <section aria-labelledby="services-title" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-    <h2 id="services-title" class="sr-only">
-      Servicios
-    </h2>
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {SERVICES.map((service, index) => (
-        <ServiceCard service={service} index={index} />
+  <nav aria-label="Explorar servicios" class="border-b border-steel-200 bg-steel-100">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:gap-12 lg:px-8">
+      <p class="text-sm font-semibold text-ink-950">Explora nuestros servicios:</p>
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-0 lg:grid lg:flex-1 lg:grid-cols-4">
+        {quickLinks.map((link, index) => (
+          <li
+            class:list={[
+              "lg:flex lg:justify-center",
+              index === 0 ? "sm:pr-6 lg:px-0" : "sm:border-l sm:border-steel-300 sm:px-6",
+            ]}
+          >
+            <a href={`#${link.id}`} class="group flex items-baseline gap-2">
+              <span class="font-display text-lg font-extrabold text-accent-600">
+                {link.number}.
+              </span>
+              <span class="text-sm font-medium text-ink-950 transition-colors group-hover:text-accent-700">
+                {link.label}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <section aria-labelledby="services-title" class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-14 lg:px-8">
+      <div class="text-center">
+        <div aria-hidden="true" class="mx-auto h-1 w-12 rounded-full bg-accent-500"></div>
+        <h2
+          id="services-title"
+          class="mt-5 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl lg:text-5xl"
+        >
+          Nuestros servicios
+        </h2>
+        <p class="mt-3 text-base text-steel-600 sm:text-lg">Encuentra la solución que necesitas</p>
+      </div>
+    </div>
+
+    <div>
+      {serviceRows.map((row, index) => (
+        <div class:list={[index % 2 === 1 ? "bg-steel-50" : "bg-white"]}>
+          <article
+            id={row.id}
+            class="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16"
+          >
+            <div class:list={["relative isolate", index % 2 === 1 ? "lg:order-last" : ""]}>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -top-8 right-0 -z-10 hidden font-display text-[9rem] leading-none font-extrabold tracking-tighter text-steel-100 select-none sm:block lg:text-[12rem]"
+              >
+                {row.number}
+              </span>
+              <div class="flex items-baseline justify-center gap-3 sm:justify-start">
+                <span class="font-display text-4xl font-extrabold tracking-tight text-accent-600">
+                  {row.number}.
+                </span>
+                <h3 class="font-display text-2xl font-extrabold tracking-tight text-ink-950 sm:text-3xl">
+                  {row.title}
+                </h3>
+              </div>
+              <p class="mt-4 max-w-xl text-center text-base leading-7 text-steel-600 sm:text-left">
+                {row.description}
+              </p>
+              <ul class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-start">
+                {row.bullets.map((bullet) => (
+                  <li class="flex items-center gap-2 text-sm font-medium text-steel-700">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      class="size-4 shrink-0 text-accent-600"
+                    >
+                      <path
+                        d="m4.5 10.5 3.5 3.5 7.5-7.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={row.href}
+                target={row.external ? "_blank" : undefined}
+                rel={row.external ? "noopener noreferrer" : undefined}
+                class="mt-8 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-accent-500 px-5 py-2.5 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-500 hover:text-white lg:inline-flex lg:w-auto"
+              >
+                Explorar servicio
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+                  <path
+                    d="m7 4 6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <div
+              class={`overflow-hidden rounded-2xl bg-steel-100 ${index % 2 === 1 ? "lg:order-first" : ""}`}
+            >
+              <Image
+                src={row.image}
+                alt={row.alt}
+                widths={[600, 900, 1200]}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                loading="lazy"
+                class="aspect-[16/9] h-full w-full object-cover"
+              />
+            </div>
+          </article>
+        </div>
       ))}
-    </ul>
+    </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
-    {SERVICES.map((service) => (
-      <section
-        id={service.slug}
-        class="scroll-mt-24 border-t border-steel-200 py-10 first:border-t-0"
-      >
-        <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Servicio</p>
-            <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-steel-950 sm:text-3xl">
-              {service.name}
-            </h2>
-          </div>
-          <div>
-            <p class="text-base leading-7 text-steel-600">{service.description}</p>
-            <ul class="mt-4 grid gap-2 sm:grid-cols-2">
-              {service.bullets.map((bullet) => (
-                <li class="flex gap-3 text-sm leading-6 text-steel-700">
-                  <span
-                    aria-hidden="true"
-                    class="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500"
-                  />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-            {service.detailPage && (
-              <a
-                href={withBase(service.detailPage)}
-                class="mt-5 inline-flex text-sm font-semibold text-brand-900 hover:text-brand-700"
-              >
-                Ver página de {service.name}
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
-    ))}
-  </div>
-
-  <section class="bg-brand-900 text-white">
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-      <div>
-        <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          ¿Necesitas asesoramiento para tu proyecto?
+  <section class="bg-ink-950">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-16">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          Tu proyecto comienza con una conversación
         </h2>
-        <p class="mt-2 text-brand-100">Contanos qué necesitas y te respondemos.</p>
+        <p class="mt-3 text-base leading-7 text-steel-300">
+          Cuéntanos qué necesitas y encontremos la solución adecuada.
+        </p>
       </div>
-      {quoteUrl ? (
-        <a
-          href={quoteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-900 transition-colors hover:bg-brand-50"
-        >
-          Consultar por WhatsApp
-        </a>
-      ) : import.meta.env.DEV ? (
-        <span class="rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm text-white">
-          WhatsApp pendiente de configurar
-        </span>
-      ) : null}
+
+      <div>
+        {finalQuoteUrl ? (
+          <a
+            href={finalQuoteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+            </svg>
+            Consultar por WhatsApp
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+              <path
+                d="m7 4 6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        ) : import.meta.env.DEV ? (
+          <span class="rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm text-white">
+            WhatsApp pendiente de configurar
+          </span>
+        ) : null}
+      </div>
     </div>
   </section>
 </BaseLayout>
