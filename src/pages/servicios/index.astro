@@ -14,9 +14,6 @@ const heroQuoteUrl = buildWhatsAppUrl(
   "Hola, quisiera conversar sobre mi proyecto de equipamiento.",
 );
 const finalQuoteUrl = buildWhatsAppUrl("Hola, quisiera consultar por equipamiento para mi cocina.");
-const instalacionQuoteUrl = buildWhatsAppUrl(
-  "Hola, quisiera información sobre el servicio de instalación y entrega.",
-);
 const serviceSchema = buildServiceSchema({
   name: "Servicios de equipamiento industrial",
   description:
@@ -61,8 +58,8 @@ const serviceRows = [
     description:
       "Nos encargamos de la instalación y puesta en marcha de tus equipos, con total confianza.",
     bullets: ["Transporte y entrega", "Instalación y puesta en marcha", "Capacitación"],
-    href: instalacionQuoteUrl ?? withBase("/contacto/"),
-    external: Boolean(instalacionQuoteUrl),
+    href: withBase("/servicios/instalacion-entrega/"),
+    external: false,
     image: instalacionImage,
     alt: "Técnicos instalando una cocina profesional en acero inoxidable",
   },

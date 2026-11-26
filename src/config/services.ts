@@ -33,6 +33,7 @@ export const SERVICES: readonly Service[] = [
       "Puesta en marcha del equipo.",
       "Revisión de detalles finales.",
     ],
+    detailPage: "/servicios/instalacion-entrega/",
   },
   {
     slug: "mantenimiento",
