@@ -50,7 +50,6 @@ const quoteUrl = buildWhatsAppUrl(
 const finalQuoteUrl = buildWhatsAppUrl(
   "Hola, estoy buscando equipar mi cocina. ¿Podrían asesorarme?",
 );
-const noindex = product.data.sample || import.meta.env.DEV;
 
 const schemaImages = await Promise.all(
   product.data.images.map(async (image) => {
@@ -79,7 +78,6 @@ const productSchema = buildProductSchema({
   title={product.data.seo?.title ?? product.data.name}
   description={product.data.seo?.description ?? product.data.summary}
   image={schemaImages[0]}
-  noindex={noindex}
 >
   <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <section class="bg-gradient-to-b from-steel-50 via-white to-white">
@@ -90,7 +88,7 @@ const productSchema = buildProductSchema({
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-stretch lg:gap-x-14 lg:gap-y-0">
         <div class="order-1 lg:col-start-2 lg:row-start-1 lg:pt-1">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs font-semibold tracking-[0.18em] text-accent-600 uppercase">
+            <p class="text-xs font-semibold tracking-[0.18em] text-accent-700 uppercase">
               {productTypeName}
             </p>
             {product.data.reference && (
@@ -174,7 +172,7 @@ const productSchema = buildProductSchema({
 
             {product.data.warranty && (
               <div class="mt-5 flex items-center gap-2.5 border-t border-steel-200 pt-4 text-sm leading-6 text-steel-600">
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-600">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-700">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
@@ -225,7 +223,7 @@ const productSchema = buildProductSchema({
           </div>
           <a
             href={withBase(`/productos/?categoria=${product.data.category}`)}
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-950 transition-colors hover:text-accent-600"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-950 transition-colors hover:text-accent-700"
           >
             Ver todo {categoryName}
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">

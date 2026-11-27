@@ -16,7 +16,11 @@ import { getCategoryName } from "../config/catalog";
 import { FAQS } from "../config/faqs";
 import { SERVICES } from "../config/services";
 import { withBase } from "../lib/paths";
+import { buildLocalBusinessSchema } from "../lib/structured-data";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const localBusinessSchema = buildLocalBusinessSchema({ url: canonical.toString() });
 
 const products = await getCollection("products", ({ data }) =>
   import.meta.env.PROD ? data.draft !== true : true,
@@ -95,8 +99,8 @@ const homeCategories = [
 <BaseLayout
   title="Equipos industriales en acero inoxidable"
   description="Fabricación y comercialización de equipos en acero inoxidable para restaurantes, cafeterías, panaderías y hoteles."
-  noindex
 >
+  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
   <section
     id="inicio"
     data-hero
@@ -183,8 +187,8 @@ const homeCategories = [
 
       <div
         role="group"
-        aria-label="Imágenes destacadas"
-        class="absolute inset-x-0 bottom-14 z-10 flex items-center justify-center gap-2"
+        aria-label="Controles de imágenes destacadas"
+        class="absolute inset-x-0 bottom-12 z-10 flex items-center justify-center gap-1"
       >
         {heroSlides.map((_, index) => (
           <button
@@ -192,8 +196,13 @@ const homeCategories = [
             data-hero-dot
             aria-label={`Mostrar imagen ${index + 1} de ${heroSlides.length}`}
             aria-current={index === 0 ? "true" : undefined}
-            class={`size-2.5 rounded-full transition-colors ${index === 0 ? "bg-accent-500" : "bg-white/40 hover:bg-white/70"}`}
-          ></button>
+            class="flex size-6 items-center justify-center rounded-full"
+          >
+            <span
+              data-hero-dot-indicator
+              class={`size-2.5 rounded-full transition-colors ${index === 0 ? "bg-accent-500" : "bg-white/45 hover:bg-white/70"}`}
+            ></span>
+          </button>
         ))}
       </div>
     </div>
@@ -205,6 +214,9 @@ const homeCategories = [
     if (hero) {
       const slides = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-slide]"));
       const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-hero-dot]"));
+      const indicators = Array.from(
+        hero.querySelectorAll<HTMLElement>("[data-hero-dot-indicator]"),
+      );
       const AUTOPLAY_DELAY = 6000;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let currentIndex = 0;
@@ -219,12 +231,15 @@ const homeCategories = [
           slide.classList.toggle("opacity-0", !isActive);
         });
 
-        dots.forEach((dot, index) => {
+        indicators.forEach((indicator, index) => {
           const isActive = index === activeIndex;
-          dot.classList.toggle("bg-accent-500", isActive);
-          dot.classList.toggle("bg-white/40", !isActive);
-          dot.classList.toggle("hover:bg-white/70", !isActive);
-          if (isActive) {
+          indicator.classList.toggle("bg-accent-500", isActive);
+          indicator.classList.toggle("bg-white/45", !isActive);
+          indicator.classList.toggle("hover:bg-white/70", !isActive);
+        });
+
+        dots.forEach((dot, index) => {
+          if (index === activeIndex) {
             dot.setAttribute("aria-current", "true");
           } else {
             dot.removeAttribute("aria-current");
@@ -376,7 +391,7 @@ const homeCategories = [
   <section id="categorias" aria-labelledby="categories-title" class="bg-steel-50">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div class="text-center" data-reveal>
-        <p class="text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
+        <p class="text-xs font-semibold tracking-[0.22em] text-accent-700 uppercase">
           Nuestras líneas de productos
         </p>
         <h2
@@ -418,7 +433,7 @@ const homeCategories = [
           </p>
           <a
             href={withBase("/productos/")}
-            class="motion-press mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-accent-500 px-5 py-3 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-50"
+            class="motion-press mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-accent-600 px-5 py-3 text-sm font-semibold text-accent-700 transition-colors hover:bg-accent-50"
           >
             Ver todo el catálogo
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
@@ -472,7 +487,7 @@ const homeCategories = [
       <div class="grid gap-10 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
         <div data-reveal>
           <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
-          <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
+          <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-700 uppercase">
             Preguntas frecuentes
           </p>
           <h2
@@ -486,7 +501,7 @@ const homeCategories = [
           </p>
           <a
             href={withBase("/preguntas-frecuentes/")}
-            class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent-600 transition-colors hover:text-accent-700"
+            class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent-700 transition-colors hover:text-accent-700"
           >
             Ver todas las preguntas
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
@@ -512,7 +527,7 @@ const homeCategories = [
                 <span>{faq.question}</span>
                 <span
                   aria-hidden="true"
-                  class="flex size-8 shrink-0 items-center justify-center rounded-full border border-steel-200 text-lg font-light text-accent-600 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full border border-steel-200 text-lg font-light text-accent-700 transition-transform group-open:rotate-45 motion-reduce:transition-none"
                 >
                   +
                 </span>

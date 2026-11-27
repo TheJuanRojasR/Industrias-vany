@@ -62,7 +62,6 @@ const requestSteps = [
 <BaseLayout
   title="Mantenimiento y soporte"
   description="Mantenimiento preventivo y correctivo, atención de fallas y consulta de repuestos para equipos de cocinas profesionales."
-  noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="bg-white">
@@ -70,13 +69,12 @@ const requestSteps = [
       <div class="mb-8">
         <BackLink href="/servicios/" label="Volver a servicios" />
       </div>
-      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
         <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
         Servicio 04 · Mantenimiento y soporte
       </p>
       <h1 class="mt-5 font-display text-4xl leading-[1.04] font-extrabold tracking-tight text-ink-950 sm:text-5xl lg:text-[3.5rem]">
-        Tu cocina no puede parar.
-        <span class="block text-accent-500">Te ayudamos a cuidarla.</span>
+        Tu cocina no puede parar. <span class="block text-accent-500">Te ayudamos a cuidarla.</span>
       </h1>
       <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <p class="max-w-xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
@@ -107,7 +105,7 @@ const requestSteps = [
   <section aria-labelledby="types-title" class="bg-white">
     <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8" data-reveal>
       <div class="mx-auto max-w-3xl text-center">
-        <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+        <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
           Tipos de mantenimiento
         </p>
@@ -118,7 +116,7 @@ const requestSteps = [
           Elige el servicio que necesitas
         </h2>
         <p class="mt-4 text-base leading-7 text-steel-600 sm:text-lg">
-          Ayudarte a mantener el equipamiento en buenas condiciones de funcionamiento.
+          Te ayudamos a mantener el equipamiento en buenas condiciones de funcionamiento.
         </p>
       </div>
 
@@ -197,7 +195,7 @@ const requestSteps = [
       data-reveal
     >
       <div>
-        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
           Cómo solicitar atención
         </p>
@@ -216,7 +214,7 @@ const requestSteps = [
             <li class="flex items-start gap-4">
               <span
                 aria-hidden="true"
-                class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-50 font-display text-sm font-bold text-accent-600"
+                class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-50 font-display text-sm font-bold text-accent-700"
               >
                 {step.number}
               </span>

@@ -19,7 +19,6 @@ const products = defineCollection({
       description: z.string().min(1),
       featured: z.boolean().default(false),
       draft: z.boolean().default(false),
-      sample: z.boolean().default(false),
       specs: z
         .array(
           z.object({

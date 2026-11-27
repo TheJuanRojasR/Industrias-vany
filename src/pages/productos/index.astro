@@ -24,9 +24,6 @@ const usedCoolingTypes = COOLING_TYPES.filter((coolingType) =>
   products.some((product) => product.data.coolingTypes.includes(coolingType.slug)),
 );
 
-const noindex =
-  import.meta.env.DEV || products.length === 0 || products.every(({ data }) => data.sample);
-
 const heroQuoteUrl = buildWhatsAppUrl(
   "Hola, quisiera cotizar un equipo del catálogo de Industrias Vany.",
 );
@@ -35,7 +32,6 @@ const heroQuoteUrl = buildWhatsAppUrl(
 <BaseLayout
   title="Catálogo de productos"
   description="Explora neveras verticales, horizontales, exhibidoras, vitrinas, barras y planchas industriales de Industrias Vany. Todos los productos se cotizan por WhatsApp."
-  noindex={noindex}
 >
   <section class="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-ink-950 via-brand-900 to-ink-950 sm:min-h-[491px] lg:min-h-[561px]">
     <div aria-hidden="true" class="absolute inset-0 -z-20 lg:hidden">

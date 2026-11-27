@@ -41,3 +41,23 @@ export function buildFaqSchema(items: ReadonlyArray<{ question: string; answer: 
     })),
   };
 }
+
+export function buildLocalBusinessSchema(input: { url: string }): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE.name,
+    description: SITE.description,
+    url: input.url,
+    telephone: SITE.contact.phone || SITE.contact.whatsappNumber,
+    email: SITE.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE.contact.streetAddress,
+      addressLocality: SITE.contact.addressLocality,
+      addressCountry: SITE.contact.addressCountry,
+    },
+    areaServed: "CO",
+    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.tiktok],
+  };
+}

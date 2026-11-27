@@ -22,7 +22,7 @@ const webPageSchema = {
 };
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} noindex>
+<BaseLayout title={entry.data.title} description={entry.data.description}>
   <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
   <section class="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-ink-950 via-brand-900 to-ink-950 sm:min-h-[491px] lg:min-h-[561px]">
     <div

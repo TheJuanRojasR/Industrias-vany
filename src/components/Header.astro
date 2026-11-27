@@ -142,7 +142,7 @@ const navLinkClass = (href: string) =>
                 class="nav-dropdown-panel overflow-hidden rounded-2xl border border-white/10 bg-ink-950 shadow-[0_28px_90px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/5"
               >
                 <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-                  <p class="text-[10px] font-semibold tracking-[0.22em] text-white/40 uppercase">
+                  <p class="text-[10px] font-semibold tracking-[0.22em] text-white/45 uppercase">
                     Servicios
                   </p>
                   <a
@@ -240,7 +240,7 @@ const navLinkClass = (href: string) =>
               aria-label="Navegación móvil"
               class="relative mx-auto max-w-3xl px-4 pt-2 pb-10 sm:px-6"
             >
-              <p class="px-3 pt-5 pb-3 text-[10px] font-semibold tracking-[0.24em] text-white/35 uppercase">
+              <p class="px-3 pt-5 pb-3 text-[10px] font-semibold tracking-[0.24em] text-white/45 uppercase">
                 Navegación
               </p>
 
@@ -259,7 +259,7 @@ const navLinkClass = (href: string) =>
                         <span
                           class:list={[
                             "text-[11px] font-medium tabular-nums",
-                            isActive(item.href) ? "text-accent-400" : "text-white/30",
+                            isActive(item.href) ? "text-accent-400" : "text-white/45",
                           ]}
                         >
                           {String(index + 1).padStart(2, "0")}
@@ -288,7 +288,7 @@ const navLinkClass = (href: string) =>
               </ul>
 
               <div class="pt-7">
-                <p class="px-3 text-[10px] font-semibold tracking-[0.24em] text-white/35 uppercase">
+                <p class="px-3 text-[10px] font-semibold tracking-[0.24em] text-white/45 uppercase">
                   Servicios
                 </p>
                 <ul class="mt-2 grid gap-1 sm:grid-cols-2">
@@ -453,6 +453,39 @@ const navLinkClass = (href: string) =>
       link.addEventListener("click", () => {
         mobileMenu.open = false;
       });
+    });
+
+    const mobilePanel = mobileMenu.querySelector<HTMLElement>("#mobile-navigation");
+
+    mobilePanel?.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const focusables = Array.from(
+        mobilePanel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetParent !== null);
+
+      if (focusables.length === 0) {
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (!first || !last) {
+        return;
+      }
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
   }
 

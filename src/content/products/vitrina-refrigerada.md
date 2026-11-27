@@ -7,7 +7,6 @@ summary: "Vitrina refrigerada con estructura de acero inoxidable, laterales y fr
 description: "Vitrina refrigerada o pastelera con estructura y cuerpo en acero inoxidable ref. 430, vidrio de 8 mm en laterales, techo y frente, entrepaños de vidrio de 6 mm y refrigeración por aire forzado."
 featured: true
 draft: false
-sample: true
 specs:
   - label: "Estructura"
     value: "Acero inoxidable ref. 430"

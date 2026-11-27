@@ -77,7 +77,6 @@ const steps = [
 <BaseLayout
   title="Instalación y entrega"
   description="Coordinamos la llegada, el montaje y la revisión inicial del equipamiento, con atención a las condiciones de tu espacio."
-  noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="bg-white">
@@ -85,13 +84,12 @@ const steps = [
       <div class="mb-8">
         <BackLink href="/servicios/" label="Volver a servicios" />
       </div>
-      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
         <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
         Servicio 03 · Instalación y entrega
       </p>
       <h1 class="mt-5 font-display text-4xl leading-[1.04] font-extrabold tracking-tight text-ink-950 sm:text-5xl lg:text-[3.5rem]">
-        De la entrega a una
-        <span class="block text-accent-500">puesta en marcha clara.</span>
+        De la entrega a una <span class="block text-accent-500">puesta en marcha clara.</span>
       </h1>
       <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <p class="max-w-xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
@@ -136,7 +134,7 @@ const steps = [
       </div>
 
       <div class="rounded-2xl bg-steel-100 p-8 sm:p-10">
-        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
           Antes de instalar
         </p>
@@ -179,7 +177,7 @@ const steps = [
   <section aria-labelledby="includes-title" class="bg-steel-100">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
       <div class="mx-auto max-w-3xl text-center">
-        <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+        <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
           Qué incluye el servicio
         </p>
@@ -196,7 +194,7 @@ const steps = [
 
       <ol class="mt-12 grid gap-8 md:grid-cols-3 lg:gap-10">
         {includes.map((item) => (
-          <li class="border-t-2 border-accent-500 pt-5">
+          <li class="border-t-2 border-accent-600 pt-5">
             <h3 class="font-display text-base font-bold text-ink-950">
               {item.number}
               <span aria-hidden="true" class="px-1.5">
@@ -226,7 +224,7 @@ const steps = [
 
       <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
         {steps.map((step) => (
-          <li class="border-t-2 border-accent-500 pt-6">
+          <li class="border-t-2 border-accent-600 pt-6">
             <span class="font-display text-2xl font-extrabold text-accent-500">{step.number}</span>
             <h3 class="mt-3 text-base font-bold text-white">{step.title}</h3>
             <p class="mt-2 text-sm leading-6 text-steel-300">{step.description}</p>
@@ -242,7 +240,7 @@ const steps = [
       data-reveal
     >
       <div>
-        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
+        <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-700 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
           Entrega y acompañamiento
         </p>

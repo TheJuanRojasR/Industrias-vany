@@ -7,7 +7,6 @@ summary: "Nevera exhibidora con frente en vidrio, estructura de acero inoxidable
 description: "Nevera exhibidora con estructura y cuerpo en acero inoxidable ref. 430, frente en vidrio y entrepaños en acero brillante, control digital MT 512 y refrigeración por aire forzado."
 featured: false
 draft: false
-sample: true
 specs:
   - label: "Estructura"
     value: "Acero inoxidable ref. 430"

@@ -14,6 +14,14 @@ export function buildServiceSchema(input: {
     provider: {
       "@type": "LocalBusiness",
       name: SITE.name,
+      telephone: SITE.contact.phone || SITE.contact.whatsappNumber,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: SITE.contact.streetAddress,
+        addressLocality: SITE.contact.addressLocality,
+        addressCountry: SITE.contact.addressCountry,
+      },
+      sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.tiktok],
     },
     url: input.url,
   };

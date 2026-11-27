@@ -7,7 +7,6 @@ summary: "Barra refrigerada con mesón en acero inoxidable, azafates y refrigera
 description: "Barra refrigerada con mesón superior en acero inoxidable ref. 430 calibre 20, estructura exterior e interior en acero ref. 430, azafates y bandejas metálicas, control digital MT 512 y refrigeración por aire forzado."
 featured: false
 draft: false
-sample: true
 specs:
   - label: "Mesón superior"
     value: "Acero inoxidable ref. 430, calibre 20"

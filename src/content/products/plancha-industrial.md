@@ -6,7 +6,6 @@ summary: "Plancha en hierro con mueble de acero inoxidable para gas propano o na
 description: "Plancha elaborada en hierro calibre ¾ y mueble en acero inoxidable ref. 430 calibre 20, con sistema adecuado para gas propano o natural y manijas de lujo."
 featured: true
 draft: false
-sample: true
 specs:
   - label: "Material"
     value: "Hierro calibre ¾ y acero inoxidable ref. 430 calibre 20"

@@ -36,7 +36,7 @@ export const FAQS: readonly FaqItem[] = [
     category: "Productos",
     question: "¿Los productos incluyen garantía?",
     answer:
-      "La garantía se define según el producto y el proyecto. Consúltanos por el equipo de interés para conocer las condiciones aplicables.",
+      "Sí. Los equipos incluyen 1 año de garantía por defectos o problemas de fabricación. No cubre daños causados por el comprador.",
   },
   {
     category: "Cotización y contacto",

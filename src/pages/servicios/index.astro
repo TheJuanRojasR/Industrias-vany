@@ -82,7 +82,6 @@ const serviceRows = [
 <BaseLayout
   title="Servicios"
   description="Equipamiento integral, fabricación a medida, instalación y mantenimiento de cocinas profesionales en acero inoxidable."
-  noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="relative isolate flex flex-col overflow-hidden bg-ink-950 sm:min-h-[491px] lg:min-h-[561px]">
@@ -155,7 +154,7 @@ const serviceRows = [
             ]}
           >
             <a href={`#${link.id}`} class="group flex items-baseline gap-2">
-              <span class="font-display text-lg font-extrabold text-accent-600">
+              <span class="font-display text-lg font-extrabold text-accent-700">
                 {link.number}.
               </span>
               <span class="text-sm font-medium text-ink-950 transition-colors group-hover:text-accent-700">
@@ -197,7 +196,7 @@ const serviceRows = [
                 {row.number}
               </span>
               <div class="flex items-baseline justify-center gap-3 sm:justify-start">
-                <span class="font-display text-4xl font-extrabold tracking-tight text-accent-600">
+                <span class="font-display text-4xl font-extrabold tracking-tight text-accent-700">
                   {row.number}.
                 </span>
                 <h3 class="font-display text-2xl font-extrabold tracking-tight text-ink-950 sm:text-3xl">
@@ -214,7 +213,7 @@ const serviceRows = [
                       aria-hidden="true"
                       viewBox="0 0 20 20"
                       fill="none"
-                      class="size-4 shrink-0 text-accent-600"
+                      class="size-4 shrink-0 text-accent-700"
                     >
                       <path
                         d="m4.5 10.5 3.5 3.5 7.5-7.5"
@@ -232,7 +231,7 @@ const serviceRows = [
                 href={row.href}
                 target={row.external ? "_blank" : undefined}
                 rel={row.external ? "noopener noreferrer" : undefined}
-                class="motion-press mt-8 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-accent-500 px-5 py-2.5 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-500 hover:text-white lg:inline-flex lg:w-auto"
+                class="motion-press mt-8 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-accent-600 px-5 py-2.5 text-sm font-semibold text-accent-700 transition-colors hover:bg-accent-700 hover:text-white lg:inline-flex lg:w-auto"
               >
                 Explorar servicio
                 <svg

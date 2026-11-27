@@ -7,7 +7,6 @@ summary: "Equipo vertical panorámico con un cuerpo de refrigeración por aire f
 description: "Nevera vertical panorámica con cuerpos de refrigeración y congelación, estructura en acero inoxidable, control digital y aislamiento térmico de alta densidad."
 featured: true
 draft: false
-sample: true
 specs:
   - label: "Configuración"
     value: "1 cuerpo de refrigeración y 1 cuerpo de congelación"

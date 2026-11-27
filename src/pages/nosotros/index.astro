@@ -46,7 +46,6 @@ const differentiators = [
 <BaseLayout
   title="Nosotros"
   description="Conoce Industrias Vany: equipos industriales en acero inoxidable, fabricación a medida y acompañamiento para proyectos de cocinas profesionales."
-  noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
   <section class="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-ink-950 via-brand-900 to-ink-950 sm:min-h-[491px] lg:min-h-[561px]">
@@ -174,7 +173,7 @@ const differentiators = [
         {differentiators.map((item, index) => (
           <li data-reveal style={`--reveal-delay: ${index * 90}ms`}>
             <article class="flex h-full flex-col rounded-2xl border border-steel-200 bg-white p-6 shadow-sm">
-              <span class="flex size-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+              <span class="flex size-12 items-center justify-center rounded-xl bg-accent-50 text-accent-700">
                 {item.icon === "tools" && (
                   <svg
                     aria-hidden="true"

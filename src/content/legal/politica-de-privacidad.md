@@ -6,9 +6,9 @@ updated: "27 de noviembre de 2026"
 
 ## 1. Responsable del tratamiento
 
-El responsable del tratamiento de los datos personales es **Industrias Vany**, identificada con NIT pendiente de confirmación, con domicilio en **Carrera 12C Sur N.º 50A-12**, correo electrónico [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com) y teléfono [+57 319 233 9500](tel:+573192339500).
+El responsable del tratamiento de los datos personales es **Industrias Vany**, identificada con NIT pendiente de confirmación, con domicilio en **Carrera 12C Sur N.º 50A-12, Bogotá**, correo electrónico [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com) y teléfono [+57 304 5631924](tel:+573045631924).
 
-Canal de atención para asuntos de privacidad: [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com) o WhatsApp [+57 319 233 9500](https://wa.me/573192339500).
+Canal de atención para asuntos de privacidad: [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com) o WhatsApp [+57 304 5631924](https://wa.me/573045631924).
 
 ## 2. Marco normativo
 
@@ -37,7 +37,7 @@ Podemos recolectar las siguientes categorías de datos:
 
 - **Datos de identificación y contacto:** nombre, empresa, ciudad, teléfono, número de WhatsApp y correo electrónico.
 - **Datos de la solicitud:** producto o servicio de interés, mensaje, especificaciones, medidas, archivos o referencias que el titular decida compartir.
-- **Datos de navegación:** información agregada sobre visitas, páginas consultadas, dispositivo y origen del tráfico. La analítica prevista para la versión inicial no utiliza cookies y no busca identificar personalmente al visitante.
+- **Datos de navegación:** el sitio no utiliza cookies ni herramientas de analítica que identifiquen personalmente al visitante.
 - **Datos de comunicación:** contenido de las conversaciones que el titular inicie por WhatsApp, correo electrónico o teléfono.
 
 No recolectamos datos sensibles ni datos de menores de edad. Si el titular comparte información de un tercero, declara contar con su autorización.
@@ -81,7 +81,7 @@ El titular tiene derecho a:
 
 ## 8. Cómo ejercer los derechos
 
-El titular puede ejercer sus derechos escribiendo a [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com), llamando o escribiendo por WhatsApp al [+57 319 233 9500](https://wa.me/573192339500) o enviando una comunicación al domicilio **Carrera 12C Sur N.º 50A-12**.
+El titular puede ejercer sus derechos escribiendo a [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com), llamando o escribiendo por WhatsApp al [+57 304 5631924](https://wa.me/573045631924) o enviando una comunicación al domicilio **Carrera 12C Sur N.º 50A-12, Bogotá**.
 
 La solicitud debe incluir:
 
@@ -106,9 +106,8 @@ Ningún sistema es completamente infalible. Si ocurre un incidente de seguridad 
 
 Para operar el sitio y atender las solicitudes, Industrias Vany puede apoyarse en proveedores como:
 
-- Servicios de hosting y CDN, incluido Cloudflare.
-- Herramientas de analítica y medición, incluidos Cloudflare Web Analytics y Google Search Console.
-- Servicios de correo electrónico.
+- Servicios de hosting estático, incluido GitHub Pages.
+- Servicios de correo electrónico, incluido Gmail.
 - WhatsApp y demás servicios de Meta, cuando el titular inicia una conversación.
 
 Estos proveedores pueden procesar información en Colombia o en otros países. Cuando exista una transferencia internacional de datos, se adoptarán las medidas y autorizaciones que exija la normativa aplicable.
@@ -117,7 +116,7 @@ Los enlaces a WhatsApp llevan a un servicio externo. El tratamiento de los datos
 
 ## 12. Cookies y analítica
 
-La versión inicial del sitio utiliza una analítica sin cookies, orientada a obtener datos agregados de tráfico y rendimiento. No se utilizan cookies publicitarias ni se elaboran perfiles individuales.
+La versión inicial del sitio no utiliza cookies ni herramientas de analítica que identifican personalmente al visitante. No se utilizan cookies publicitarias ni se elaboran perfiles individuales.
 
 Si en el futuro se incorporan cookies o herramientas que recopilen datos personales, se actualizará esta política y se solicitará el consentimiento correspondiente.
 

@@ -7,7 +7,6 @@ summary: "Nevera horizontal con mesón en acero 304, un cuerpo de refrigeración
 description: "Nevera horizontal con mesón superior en acero inoxidable ref. 304, estructura en acero ref. 430, un cuerpo de refrigeración y otro de congelación, enfriamiento por tubería y plaquetas, control digital MT 512 y aislamiento de alta densidad."
 featured: false
 draft: false
-sample: true
 specs:
   - label: "Mesón superior"
     value: "Acero inoxidable ref. 304"
