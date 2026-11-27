@@ -44,18 +44,6 @@
   }
 }
 
-/* White text on the bright accent is only 2.8:1; dark ink reaches 6.68:1. */
-a.bg-accent-500,
-button.bg-accent-500 {
-  color: var(--color-ink-950);
-}
-
-a.bg-accent-500:hover,
-button.bg-accent-500:hover {
-  background-color: var(--color-accent-400);
-  color: var(--color-ink-950);
-}
-
 /* Dual ring keeps the focus indicator visible on both light and dark sections. */
 a.bg-accent-500:focus-visible,
 button.bg-accent-500:focus-visible {
