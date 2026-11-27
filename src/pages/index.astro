@@ -57,7 +57,12 @@ const homeFaqQuestions = [
   "¿Cómo solicito una cotización?",
 ];
 const homeFaqs = FAQS.filter((faq) => homeFaqQuestions.includes(faq.question));
-const quoteUrl = buildWhatsAppUrl("Hola, quisiera cotizar equipamiento para mi cocina.");
+const quoteUrl = buildWhatsAppUrl(
+  "Hola, estoy viendo la página de inicio de Industrias Vany y quisiera cotizar equipamiento para mi cocina.",
+);
+const finalQuoteUrl = buildWhatsAppUrl(
+  "Hola, quiero equipar mi cocina y necesito una cotización personalizada.",
+);
 
 const heroSlides = [
   { src: heroKitchen, position: "object-center", offset: "" },
@@ -551,9 +556,9 @@ const homeCategories = [
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        {quoteUrl ? (
+        {finalQuoteUrl ? (
           <a
-            href={quoteUrl}
+            href={finalQuoteUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="motion-press inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"

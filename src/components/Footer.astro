@@ -1,10 +1,33 @@
 ---
 import { SITE } from "../config/site";
 import { withBase } from "../lib/paths";
+import SocialIcon from "./SocialIcon.astro";
 
 const year = new Date().getFullYear();
 const hasContactDetails = Boolean(SITE.contact.email || SITE.contact.phone || SITE.contact.address);
 const showContactColumn = hasContactDetails || import.meta.env.DEV;
+
+const socialLinks = [
+  {
+    name: "Facebook",
+    href: SITE.social.facebook,
+    icon: "facebook",
+    hoverClass: "hover:border-[#1877f2] hover:bg-[#1877f2] hover:text-white",
+  },
+  {
+    name: "Instagram",
+    href: SITE.social.instagram,
+    icon: "instagram",
+    hoverClass:
+      "hover:border-transparent hover:bg-linear-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white",
+  },
+  {
+    name: "TikTok",
+    href: SITE.social.tiktok,
+    icon: "tiktok",
+    hoverClass: "hover:border-[#010101] hover:bg-[#010101] hover:text-white",
+  },
+] as const;
 ---
 
 <footer class="border-t border-steel-200 bg-steel-50">
@@ -13,6 +36,25 @@ const showContactColumn = hasContactDetails || import.meta.env.DEV;
       <div class="sm:col-span-2 lg:col-span-1">
         <p class="font-display text-lg font-semibold tracking-tight text-steel-950">{SITE.name}</p>
         <p class="mt-3 max-w-md text-sm leading-6 text-steel-600">{SITE.description}</p>
+
+        <nav aria-label="Redes sociales" class="mt-5">
+          <ul class="flex items-center gap-2">
+            {socialLinks.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${SITE.name} en ${social.name}`}
+                  title={`${SITE.name} en ${social.name}`}
+                  class={`inline-flex size-10 items-center justify-center rounded-full border border-steel-200 bg-white text-steel-600 transition-colors ${social.hoverClass}`}
+                >
+                  <SocialIcon name={social.icon} class="size-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <nav aria-label="Enlaces del sitio">

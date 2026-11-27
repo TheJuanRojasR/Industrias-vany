@@ -54,7 +54,9 @@ const navigation: NavItem[] = [
 ];
 
 const currentPath = Astro.url.pathname;
-const quoteUrl = buildWhatsAppUrl("Hola, quisiera cotizar equipamiento para mi cocina.");
+const quoteUrl = buildWhatsAppUrl(
+  "Hola, quiero solicitar una cotización de equipamiento para mi negocio.",
+);
 const contactHref = quoteUrl ?? withBase("/");
 
 function isActive(href: string): boolean {
