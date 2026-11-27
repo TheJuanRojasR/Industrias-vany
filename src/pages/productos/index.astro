@@ -1,11 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import CatalogFilters from "../../components/CatalogFilters.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import { COOLING_TYPES, PRODUCT_CATEGORIES, PRODUCT_TYPES } from "../../config/catalog";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import heroCatalogo from "../../assets/productos/hero-catalogo.webp";
 
 const products = await getCollection("products", ({ data }) =>
   import.meta.env.PROD ? data.draft !== true : true,
@@ -26,8 +28,28 @@ const heroQuoteUrl = buildWhatsAppUrl(
   description="Explora las líneas de refrigeración, cocción y mobiliario de Industrias Vany. Todos los productos se cotizan por WhatsApp."
   noindex={noindex}
 >
-  <section class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
+  <section class="relative isolate overflow-hidden bg-gradient-to-br from-steel-100 via-white to-white sm:flex sm:min-h-[491px] sm:items-center lg:min-h-[561px]">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[52%] lg:block"
+      style="clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); mask-image: linear-gradient(to right, transparent 0%, black 18%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%)"
+    >
+      <Image
+        src={heroCatalogo}
+        alt=""
+        widths={[800, 1200, 1600]}
+        sizes="52vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(100deg, #ffffff 0%, #f1f5f9 10%, rgba(241, 245, 249, 0.55) 22%, rgba(241, 245, 249, 0) 40%)"
+      ></div>
+    </div>
+
+    <div class="mx-auto w-full max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
       <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
       <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
         Productos

@@ -1,4 +1,5 @@
 ---
+import CatalogSelect from "./CatalogSelect.astro";
 import type { CoolingType, ProductCategory, ProductType } from "../config/catalog";
 
 interface Props {
@@ -10,83 +11,95 @@ interface Props {
 const { categories, productTypes, coolingTypes } = Astro.props;
 ---
 
-<form
-  data-catalog-filters
-  aria-label="Filtros del catálogo"
-  class="grid gap-4 rounded-xl border border-steel-200 bg-white p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4"
->
-  <div class="sm:col-span-2 lg:col-span-1">
-    <label for="catalog-search" class="mb-1.5 block text-sm font-medium text-steel-800">
-      Buscar
-    </label>
-    <input
-      id="catalog-search"
-      data-filter-search
-      type="search"
-      name="search"
-      placeholder="Nombre o descripción"
-      autocomplete="off"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 placeholder:text-steel-400 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
-    />
+<form data-catalog-filters aria-label="Filtros del catálogo">
+  <div class="rounded-2xl border border-steel-200 bg-white p-3">
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+      <div class="relative min-w-0 flex-1 lg:flex-[1.35]">
+        <label for="catalog-search" class="sr-only">
+          Buscar equipos
+        </label>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-steel-400"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          id="catalog-search"
+          data-filter-search
+          type="search"
+          name="search"
+          placeholder="Buscar equipos por nombre o descripción..."
+          autocomplete="off"
+          class="h-full min-h-14 w-full rounded-xl border border-steel-200 bg-white pr-4 pl-12 text-sm text-ink-950 placeholder:text-steel-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-100 focus:outline-none"
+        />
+      </div>
+
+      <div aria-hidden="true" class="hidden w-px shrink-0 bg-steel-200 lg:block"></div>
+
+      <div class="grid gap-3 sm:grid-cols-3 lg:flex lg:flex-[1.65]">
+        <CatalogSelect
+          id="catalog-category"
+          label="Categoría"
+          name="category"
+          dataAttribute="data-filter-category"
+          allLabel="Todas"
+          options={categories.map((category) => ({ value: category.slug, label: category.name }))}
+        />
+        <CatalogSelect
+          id="catalog-type"
+          label="Tipo de producto"
+          name="productType"
+          dataAttribute="data-filter-type"
+          allLabel="Todos"
+          options={productTypes.map((productType) => ({
+            value: productType.slug,
+            label: productType.name,
+          }))}
+        />
+        <CatalogSelect
+          id="catalog-cooling"
+          label="Tipo de frío"
+          name="coolingType"
+          dataAttribute="data-filter-cooling"
+          allLabel="Todos"
+          options={coolingTypes.map((coolingType) => ({
+            value: coolingType.slug,
+            label: coolingType.name,
+          }))}
+        />
+      </div>
+
+      <div aria-hidden="true" class="hidden w-px shrink-0 bg-steel-200 lg:block"></div>
+
+      <button
+        type="reset"
+        class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-accent-700 transition-colors hover:bg-accent-50"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4 shrink-0"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        Limpiar filtros
+      </button>
+    </div>
   </div>
 
-  <div>
-    <label for="catalog-category" class="mb-1.5 block text-sm font-medium text-steel-800">
-      Categoría
-    </label>
-    <select
-      id="catalog-category"
-      data-filter-category
-      name="category"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
-    >
-      <option value="">Todas las categorías</option>
-      {categories.map((category) => (
-        <option value={category.slug}>{category.name}</option>
-      ))}
-    </select>
-  </div>
-
-  <div>
-    <label for="catalog-type" class="mb-1.5 block text-sm font-medium text-steel-800">
-      Tipo de producto
-    </label>
-    <select
-      id="catalog-type"
-      data-filter-type
-      name="productType"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
-    >
-      <option value="">Todos los tipos</option>
-      {productTypes.map((productType) => (
-        <option value={productType.slug}>{productType.name}</option>
-      ))}
-    </select>
-  </div>
-
-  <div>
-    <label for="catalog-cooling" class="mb-1.5 block text-sm font-medium text-steel-800">
-      Tipo de frío
-    </label>
-    <select
-      id="catalog-cooling"
-      data-filter-cooling
-      name="coolingType"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
-    >
-      <option value="">Todos los tipos de frío</option>
-      {coolingTypes.map((coolingType) => (
-        <option value={coolingType.slug}>{coolingType.name}</option>
-      ))}
-    </select>
-  </div>
-
-  <div class="sm:col-span-2 lg:col-span-4">
-    <button
-      type="reset"
-      class="min-h-10 rounded-lg px-3 text-sm font-semibold text-accent-700 hover:bg-accent-50"
-    >
-      Limpiar filtros
-    </button>
-  </div>
+  <div data-active-filters class="mt-4 hidden flex-wrap items-center gap-2 text-sm"></div>
 </form>
