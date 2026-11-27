@@ -265,3 +265,30 @@ details[data-mobile-menu][open] .nav-mobile-panel {
 .prose-content :where(code) {
   @apply rounded bg-steel-100 px-1.5 py-0.5 font-mono text-sm text-steel-900;
 }
+
+[data-gallery-dialog]::backdrop {
+  background-color: rgb(2 6 23 / 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-gallery-dialog]::backdrop {
+    animation: gallery-backdrop-in 180ms ease-out;
+  }
+}
+
+@keyframes gallery-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-gallery-dialog]::backdrop {
+    animation: none;
+  }
+}

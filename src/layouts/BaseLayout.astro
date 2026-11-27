@@ -72,6 +72,8 @@ const ogImage = image ? new URL(image, canonical).toString() : undefined;
         const raf = (time: number) => {
           lenis.raf(time);
           requestAnimationFrame(raf);
+
+          (window as typeof window & { __lenis?: Lenis }).__lenis = lenis;
         };
 
         requestAnimationFrame(raf);
