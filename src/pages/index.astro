@@ -92,8 +92,12 @@ const homeCategories = [
   description="Fabricación y comercialización de equipos en acero inoxidable para restaurantes, cafeterías, panaderías y hoteles."
   noindex
 >
-  <section id="inicio" data-hero class="relative isolate overflow-hidden bg-ink-950">
-    <div class="absolute inset-0 -z-20" data-hero-slides>
+  <section
+    id="inicio"
+    data-hero
+    class="relative isolate flex flex-col overflow-hidden bg-ink-950 sm:min-h-[491px] lg:min-h-[561px]"
+  >
+    <div class="hero-image-in absolute inset-0 -z-20" data-hero-slides>
       {heroSlides.map((slide, index) => (
         <Image
           src={slide.src}
@@ -111,20 +115,23 @@ const homeCategories = [
       aria-hidden="true"
       class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-20% via-ink-950/70 via-45% to-transparent"
     ></div>
-    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pt-20 pb-24 sm:px-6 sm:py-24 lg:min-h-[561px] lg:px-8 lg:py-28">
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
       <div class="max-w-3xl">
-        <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
-        <h1 class="mt-6 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-5xl">
+        <div aria-hidden="true" class="hero-rise h-1 w-16 rounded-full bg-accent-500"></div>
+        <h1
+          class="hero-rise mt-6 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-5xl"
+          style="--delay: 90ms"
+        >
           Equipos industriales para cocinas que <span class="text-accent-500">no se detienen</span>
         </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-steel-300">
+        <p class="hero-rise mt-6 max-w-2xl text-lg leading-8 text-steel-300" style="--delay: 180ms">
           Fabricación y comercialización de equipos en acero inoxidable para restaurantes,
           cafeterías, panaderías, hoteles y más.
         </p>
-        <div class="mt-9 flex flex-wrap gap-3">
+        <div class="hero-rise mt-9 flex flex-wrap gap-3" style="--delay: 270ms">
           <a
             href={withBase("/productos/")}
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+            class="motion-press inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-4.5 shrink-0">
               <path
@@ -135,7 +142,12 @@ const homeCategories = [
               ></path>
             </svg>
             Explorar catálogo
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              class="motion-arrow size-4 shrink-0"
+            >
               <path
                 d="m7 4 6 6-6 6"
                 stroke="currentColor"
@@ -146,10 +158,10 @@ const homeCategories = [
             </svg>
           </a>
           <a
-            href={quoteUrl ?? withBase("/contacto/")}
+            href={quoteUrl ?? withBase("/")}
             target={quoteUrl ? "_blank" : undefined}
             rel={quoteUrl ? "noopener noreferrer" : undefined}
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
+            class="motion-press inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
           >
             <svg
               aria-hidden="true"
@@ -256,6 +268,50 @@ const homeCategories = [
 
       startAutoplay();
     }
+
+    const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-counter]"));
+
+    if (counters.length > 0) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if (!reduceMotion.matches) {
+        const animateCounter = (element: HTMLElement) => {
+          const target = Number(element.dataset.counter ?? "0");
+          const duration = 900;
+          const startedAt = performance.now();
+
+          const tick = (now: number) => {
+            const progress = Math.min((now - startedAt) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            element.textContent = String(Math.round(target * eased));
+
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              element.textContent = String(target);
+            }
+          };
+
+          requestAnimationFrame(tick);
+        };
+
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) {
+                continue;
+              }
+
+              animateCounter(entry.target as HTMLElement);
+              currentObserver.unobserve(entry.target);
+            }
+          },
+          { threshold: 0.6 },
+        );
+
+        counters.forEach((counter) => observer.observe(counter));
+      }
+    }
   </script>
 
   <section aria-labelledby="stats-title" class="relative flow-root bg-steel-50">
@@ -279,7 +335,10 @@ const homeCategories = [
               Años de experiencia
             </dt>
             <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              15<span class="text-accent-500">+</span>
+              <span data-counter="15" class="inline-block tabular-nums">
+                15
+              </span>
+              <span class="text-accent-500">+</span>
             </dd>
           </div>
           <div class="relative flex flex-col items-center text-center after:absolute after:inset-x-0 after:-top-[18px] after:h-px after:bg-white/10 first:after:hidden sm:px-8 sm:after:hidden">
@@ -287,7 +346,10 @@ const homeCategories = [
               Equipos fabricados
             </dt>
             <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              500<span class="text-accent-500">+</span>
+              <span data-counter="500" class="inline-block tabular-nums">
+                500
+              </span>
+              <span class="text-accent-500">+</span>
             </dd>
           </div>
           <div class="relative flex flex-col items-center text-center after:absolute after:inset-x-0 after:-top-[18px] after:h-px after:bg-white/10 first:after:hidden sm:px-8 sm:after:hidden">
@@ -295,7 +357,10 @@ const homeCategories = [
               Clientes
             </dt>
             <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              50<span class="text-accent-500">+</span>
+              <span data-counter="50" class="inline-block tabular-nums">
+                50
+              </span>
+              <span class="text-accent-500">+</span>
             </dd>
           </div>
         </dl>
@@ -305,7 +370,7 @@ const homeCategories = [
 
   <section id="categorias" aria-labelledby="categories-title" class="bg-steel-50">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="text-center">
+      <div class="text-center" data-reveal>
         <p class="text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
           Nuestras líneas de productos
         </p>
@@ -318,12 +383,13 @@ const homeCategories = [
       </div>
 
       <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {homeCategories.map((category) => (
+        {homeCategories.map((category, index) => (
           <CategoryCard
             href={category.href}
             name={getCategoryName(category.slug)}
             summary={category.summary}
             image={category.image}
+            revealDelay={index * 90}
           />
         ))}
       </ul>
@@ -333,7 +399,7 @@ const homeCategories = [
   {featuredProducts.length > 0 && (
     <section id="destacados" aria-labelledby="featured-title" class="bg-white">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 xl:grid xl:grid-cols-[18rem_1fr] xl:items-start xl:gap-12">
-        <div class="max-w-md">
+        <div class="max-w-md" data-reveal>
           <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
           <h2
             id="featured-title"
@@ -347,7 +413,7 @@ const homeCategories = [
           </p>
           <a
             href={withBase("/productos/")}
-            class="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-accent-500 px-5 py-3 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-50"
+            class="motion-press mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-accent-500 px-5 py-3 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-50"
           >
             Ver todo el catálogo
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
@@ -363,8 +429,8 @@ const homeCategories = [
         </div>
 
         <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:mt-0">
-          {featuredProducts.map((product) => (
-            <ProductCard product={product} variant="compact" />
+          {featuredProducts.map((product, index) => (
+            <ProductCard product={product} variant="compact" revealDelay={index * 90} />
           ))}
         </ul>
       </div>
@@ -374,8 +440,8 @@ const homeCategories = [
   <section id="servicios" aria-label="Servicios" class="bg-white pb-16 sm:pb-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <ul class="grid divide-y divide-white/10 overflow-hidden rounded-2xl bg-ink-950 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {homeServiceLinks.map((service) => (
-          <li>
+        {homeServiceLinks.map((service, index) => (
+          <li data-reveal style={`--reveal-delay: ${index * 80}ms`}>
             <a
               href={withBase(service.href)}
               class="group flex h-full items-start gap-5 p-7 transition-colors hover:bg-white/5 sm:p-8 motion-reduce:transition-none"
@@ -399,7 +465,7 @@ const homeCategories = [
   >
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
-        <div>
+        <div data-reveal>
           <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
           <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
             Preguntas frecuentes
@@ -430,7 +496,11 @@ const homeCategories = [
           </a>
         </div>
 
-        <div class="divide-y divide-steel-200 overflow-hidden rounded-2xl border border-steel-200 bg-white">
+        <div
+          class="divide-y divide-steel-200 overflow-hidden rounded-2xl border border-steel-200 bg-white"
+          data-reveal
+          style="--reveal-delay: 100ms"
+        >
           {homeFaqs.map((faq) => (
             <details name="home-faq" class="group px-5 sm:px-6">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-medium text-ink-950 [&::-webkit-details-marker]:hidden">
@@ -464,7 +534,10 @@ const homeCategories = [
       class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-20% via-ink-950/70 via-50% to-transparent"
     ></div>
 
-    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-20">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-20"
+      data-reveal
+    >
       <div class="flex max-w-2xl gap-5">
         <span aria-hidden="true" class="mt-1 w-1 shrink-0 rounded-full bg-accent-500"></span>
         <div>
@@ -483,13 +556,18 @@ const homeCategories = [
             href={quoteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+            class="motion-press inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
             </svg>
             Cotizar ahora por WhatsApp
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              class="motion-arrow size-4 shrink-0"
+            >
               <path
                 d="m7 4 6 6-6 6"
                 stroke="currentColor"

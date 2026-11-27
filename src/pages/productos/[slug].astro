@@ -203,7 +203,7 @@ const productSchema = buildProductSchema({
   {(product.data.specs.length > 0 || product.data.features.length > 0) && (
     <section class="bg-white">
       <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
-        <div class="border-t border-steel-200 pt-12">
+        <div class="border-t border-steel-200 pt-12" data-reveal>
           <ProductTabs specs={product.data.specs} features={product.data.features} />
         </div>
       </div>
@@ -213,7 +213,7 @@ const productSchema = buildProductSchema({
   {relatedProducts.length > 0 && (
     <section aria-labelledby="related-title" class="bg-steel-50">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
           <div>
             <div aria-hidden="true" class="h-1 w-12 rounded-full bg-accent-500"></div>
             <h2
@@ -240,8 +240,8 @@ const productSchema = buildProductSchema({
           </a>
         </div>
         <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {relatedProducts.map((relatedProduct) => (
-            <ProductCard product={relatedProduct} />
+          {relatedProducts.map((relatedProduct, index) => (
+            <ProductCard product={relatedProduct} revealDelay={index * 90} />
           ))}
         </ul>
       </div>

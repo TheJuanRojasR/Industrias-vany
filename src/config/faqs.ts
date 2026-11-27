@@ -24,7 +24,7 @@ export const FAQS: readonly FaqItem[] = [
     category: "Productos",
     question: "¿Los productos tienen precio publicado?",
     answer:
-      "No. Todos los productos se cotizan por WhatsApp o mediante el formulario de contacto, según el equipo y la necesidad de cada cliente.",
+      "No. Todos los productos se cotizan por WhatsApp, según el equipo y la necesidad de cada cliente.",
   },
   {
     category: "Productos",
@@ -42,7 +42,7 @@ export const FAQS: readonly FaqItem[] = [
     category: "Cotización y contacto",
     question: "¿Cómo solicito una cotización?",
     answer:
-      "Puedes escribirnos por WhatsApp o completar el formulario de la página de Contacto. Cuéntanos qué equipo o servicio necesitas y te responderemos con la información disponible.",
+      "Puedes escribirnos por WhatsApp. Cuéntanos qué equipo o servicio necesitas y te responderemos con la información disponible.",
   },
   {
     category: "Cotización y contacto",

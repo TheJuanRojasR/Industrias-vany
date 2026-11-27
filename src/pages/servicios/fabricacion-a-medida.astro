@@ -113,7 +113,7 @@ const projectSteps = [
           </p>
           <div class="mt-8">
             <a
-              href={quoteUrl ?? withBase("/contacto/")}
+              href={quoteUrl ?? withBase("/")}
               target={quoteUrl ? "_blank" : undefined}
               rel={quoteUrl ? "noopener noreferrer" : undefined}
               class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
@@ -148,7 +148,7 @@ const projectSteps = [
   </section>
 
   <section aria-labelledby="capabilities-title" class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8" data-reveal>
       <div class="mx-auto max-w-5xl text-center">
         <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
@@ -193,7 +193,10 @@ const projectSteps = [
   </section>
 
   <section aria-labelledby="craft-title" class="bg-steel-100">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
+    <div
+      class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20"
+      data-reveal
+    >
       <div class="overflow-hidden rounded-2xl bg-white">
         <Image
           src={detalleImage}
@@ -246,7 +249,7 @@ const projectSteps = [
   </section>
 
   <section aria-labelledby="start-title" class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" data-reveal>
       <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
         <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
         Cómo iniciar tu proyecto
@@ -276,7 +279,7 @@ const projectSteps = [
   </section>
 
   <section class="bg-white pb-16 sm:pb-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
       <div class="relative isolate overflow-hidden rounded-2xl bg-ink-950">
         <div class="relative flex flex-col gap-6 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div class="max-w-2xl">
@@ -288,7 +291,7 @@ const projectSteps = [
             </p>
           </div>
           <a
-            href={projectUrl ?? withBase("/contacto/")}
+            href={projectUrl ?? withBase("/")}
             target={projectUrl ? "_blank" : undefined}
             rel={projectUrl ? "noopener noreferrer" : undefined}
             class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"

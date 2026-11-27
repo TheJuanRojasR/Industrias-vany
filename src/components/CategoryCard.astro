@@ -8,15 +8,20 @@ interface Props {
   name: string;
   summary: string;
   image: ImageMetadata;
+  revealDelay?: number;
 }
 
-const { href, name, summary, image } = Astro.props;
+const { href, name, summary, image, revealDelay } = Astro.props;
 ---
 
-<li class="h-full">
+<li
+  class="h-full"
+  data-reveal={revealDelay !== undefined ? "" : undefined}
+  style={revealDelay !== undefined ? `--reveal-delay: ${revealDelay}ms` : undefined}
+>
   <a
     href={withBase(href)}
-    class="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink-950 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:aspect-square motion-reduce:transition-none"
+    class="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink-950 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl sm:aspect-square motion-reduce:transform-none motion-reduce:transition-none"
   >
     <Image
       src={image}
@@ -35,7 +40,7 @@ const { href, name, summary, image } = Astro.props;
     </div>
     <span
       aria-hidden="true"
-      class="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full border border-white/60 text-white transition-colors group-hover:border-accent-500 group-hover:bg-accent-500 motion-reduce:transition-none"
+      class="motion-arrow absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full border border-white/60 text-white transition-colors group-hover:border-accent-500 group-hover:bg-accent-500 motion-reduce:transition-none"
     >
       <svg viewBox="0 0 24 24" fill="none" class="size-5">
         <path

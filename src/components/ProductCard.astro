@@ -8,9 +8,10 @@ import { buildWhatsAppUrl } from "../lib/whatsapp";
 interface Props {
   product: CollectionEntry<"products">;
   variant?: "compact" | "detailed";
+  revealDelay?: number;
 }
 
-const { product, variant = "detailed" } = Astro.props;
+const { product, variant = "detailed", revealDelay } = Astro.props;
 const compact = variant === "compact";
 const Heading = compact ? "h3" : "h2";
 const image = product.data.images[0];
@@ -39,11 +40,13 @@ const quoteHref = quoteUrl ?? detailUrl;
   data-product-type={product.data.productType}
   data-cooling-types={product.data.coolingTypes.join(" ")}
   class="h-full"
+  data-reveal={revealDelay !== undefined ? "" : undefined}
+  style={revealDelay !== undefined ? `--reveal-delay: ${revealDelay}ms` : undefined}
 >
   {compact ? (
     <a
       href={detailUrl}
-      class="group flex h-full flex-col overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg motion-reduce:transition-none"
+      class="group flex h-full flex-col overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none"
     >
       <div class="aspect-[4/3] overflow-hidden bg-gradient-to-b from-steel-100 to-steel-50">
         {image ? (
@@ -73,7 +76,7 @@ const quoteHref = quoteUrl ?? detailUrl;
       </div>
     </a>
   ) : (
-    <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg motion-reduce:transition-none">
+    <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
       <a
         href={detailUrl}
         aria-label={`Ver detalles de ${product.data.name}`}
@@ -112,7 +115,7 @@ const quoteHref = quoteUrl ?? detailUrl;
           <div class="grid grid-cols-2 gap-3 border-t border-steel-200 pt-4">
             <a
               href={detailUrl}
-              class="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-steel-300 bg-white px-3 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-steel-50"
+              class="motion-press inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-steel-300 bg-white px-3 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-steel-50"
             >
               Ver detalles
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-3.5 shrink-0">
@@ -129,7 +132,7 @@ const quoteHref = quoteUrl ?? detailUrl;
               href={quoteHref}
               target={quoteUrl ? "_blank" : undefined}
               rel={quoteUrl ? "noopener noreferrer" : undefined}
-              class="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-accent-500 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+              class="motion-press inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-accent-500 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
             >
               Cotizar
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">

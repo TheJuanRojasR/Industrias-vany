@@ -55,5 +55,59 @@ const ogImage = image ? new URL(image, canonical).toString() : undefined;
     </main>
     <Footer />
     <WhatsAppFloat />
+
+    <script>
+      import Lenis from "lenis";
+      import "lenis/dist/lenis.css";
+      import { initReveal } from "../scripts/reveal";
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if (!reduceMotion.matches) {
+        const lenis = new Lenis({
+          lerp: 0.1,
+          smoothWheel: true,
+        });
+
+        const raf = (time: number) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+
+        requestAnimationFrame(raf);
+
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+
+          if (!(target instanceof Element)) {
+            return;
+          }
+
+          const link = target.closest<HTMLAnchorElement>('a[href^="#"]');
+
+          if (!link || link.classList.contains("skip-link")) {
+            return;
+          }
+
+          const hash = link.getAttribute("href");
+
+          if (!hash || hash === "#") {
+            return;
+          }
+
+          const section = document.getElementById(hash.slice(1));
+
+          if (!section) {
+            return;
+          }
+
+          event.preventDefault();
+          lenis.scrollTo(section);
+          history.pushState(null, "", hash);
+        });
+      }
+
+      initReveal();
+    </script>
   </body>
 </html>

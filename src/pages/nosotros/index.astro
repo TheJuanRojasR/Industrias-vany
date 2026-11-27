@@ -103,7 +103,7 @@ const differentiators = [
 
   <section aria-labelledby="about-title" class="bg-white">
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
-      <div>
+      <div data-reveal>
         <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
         <h2
           id="about-title"
@@ -121,7 +121,11 @@ const differentiators = [
           </p>
         </div>
       </div>
-      <div class="overflow-hidden rounded-2xl bg-steel-100">
+      <div
+        class="overflow-hidden rounded-2xl bg-steel-100"
+        data-reveal
+        style="--reveal-delay: 100ms"
+      >
         <Image
           src={aboutImage}
           alt="Pulido de una superficie de acero inoxidable en el taller de Industrias Vany"
@@ -136,7 +140,7 @@ const differentiators = [
 
   <section class="bg-ink-950">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-      <div class="grid gap-8 lg:grid-cols-[1.1fr_auto_1fr] lg:items-center lg:gap-12">
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_auto_1fr] lg:items-center lg:gap-12" data-reveal>
         <div>
           <p class="text-xs font-semibold tracking-[0.22em] text-accent-500 uppercase">
             Nuestro propósito
@@ -156,7 +160,7 @@ const differentiators = [
 
   <section aria-labelledby="differentiators-title" class="bg-white">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="max-w-xl">
+      <div class="max-w-xl" data-reveal>
         <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
         <h2
           id="differentiators-title"
@@ -167,8 +171,8 @@ const differentiators = [
       </div>
 
       <ul class="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
-        {differentiators.map((item) => (
-          <li>
+        {differentiators.map((item, index) => (
+          <li data-reveal style={`--reveal-delay: ${index * 90}ms`}>
             <article class="flex h-full flex-col rounded-2xl border border-steel-200 bg-white p-6 shadow-sm">
               <span class="flex size-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                 {item.icon === "tools" && (
@@ -229,7 +233,7 @@ const differentiators = [
 
   <section aria-labelledby="work-title" class="bg-white">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 pb-16 sm:px-6 sm:pb-20 lg:grid-cols-[20rem_1fr] lg:items-center lg:gap-14 lg:px-8">
-      <div>
+      <div data-reveal>
         <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
         <h2
           id="work-title"
@@ -240,7 +244,7 @@ const differentiators = [
       </div>
 
       <div class="grid w-full max-w-3xl gap-4 sm:grid-cols-[2fr_1fr] lg:justify-self-end">
-        <div class="min-h-72 overflow-hidden rounded-2xl bg-steel-100">
+        <div class="min-h-72 overflow-hidden rounded-2xl bg-steel-100" data-reveal>
           <Image
             src={trabajoCocina}
             alt="Cocina industrial equipada con estufas y mesones en acero inoxidable"
@@ -250,7 +254,11 @@ const differentiators = [
             class="h-full min-h-72 w-full object-cover"
           />
         </div>
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-1">
+        <div
+          class="grid grid-cols-2 gap-4 sm:grid-cols-1"
+          data-reveal
+          style="--reveal-delay: 100ms"
+        >
           <div class="overflow-hidden rounded-2xl bg-steel-100">
             <Image
               src={trabajoSoldadura}
@@ -291,7 +299,10 @@ const differentiators = [
           aria-hidden="true"
           class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/40"
         ></div>
-        <div class="flex flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-14">
+        <div
+          class="flex flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-14"
+          data-reveal
+        >
           <div class="flex items-center gap-5">
             <span aria-hidden="true" class="h-12 w-1 shrink-0 rounded-full bg-accent-500"></span>
             <h2 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -303,7 +314,7 @@ const differentiators = [
               href={quoteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+              class="motion-press inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
             >
               <svg
                 aria-hidden="true"

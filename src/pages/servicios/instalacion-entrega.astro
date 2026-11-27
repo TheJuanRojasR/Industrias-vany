@@ -99,7 +99,7 @@ const steps = [
           condiciones de tu espacio.
         </p>
         <a
-          href={quoteUrl ?? withBase("/contacto/")}
+          href={quoteUrl ?? withBase("/")}
           target={quoteUrl ? "_blank" : undefined}
           rel={quoteUrl ? "noopener noreferrer" : undefined}
           class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
@@ -120,7 +120,10 @@ const steps = [
   </section>
 
   <section aria-labelledby="preparation-title" class="bg-white">
-    <div class="mx-auto grid max-w-7xl items-stretch gap-10 px-4 pb-16 sm:px-6 sm:pb-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <div
+      class="mx-auto grid max-w-7xl items-stretch gap-10 px-4 pb-16 sm:px-6 sm:pb-20 lg:grid-cols-2 lg:gap-16 lg:px-8"
+      data-reveal
+    >
       <div class="overflow-hidden rounded-2xl bg-steel-100">
         <Image
           src={antesImage}
@@ -174,7 +177,7 @@ const steps = [
   </section>
 
   <section aria-labelledby="includes-title" class="bg-steel-100">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
       <div class="mx-auto max-w-3xl text-center">
         <p class="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
@@ -209,7 +212,7 @@ const steps = [
   </section>
 
   <section aria-labelledby="process-title" class="bg-ink-950">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
       <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-400 uppercase">
         <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
         Un proceso claro
@@ -234,7 +237,10 @@ const steps = [
   </section>
 
   <section aria-labelledby="ready-title" class="bg-white">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <div
+      class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8"
+      data-reveal
+    >
       <div>
         <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
           <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
@@ -252,7 +258,7 @@ const steps = [
         </p>
         <div class="mt-8">
           <a
-            href={scopeUrl ?? withBase("/contacto/")}
+            href={scopeUrl ?? withBase("/")}
             target={scopeUrl ? "_blank" : undefined}
             rel={scopeUrl ? "noopener noreferrer" : undefined}
             class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
@@ -285,7 +291,7 @@ const steps = [
   </section>
 
   <section class="bg-white pb-16 sm:pb-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
       <div class="rounded-2xl bg-ink-950 px-6 py-10 sm:px-10 sm:py-12">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div class="max-w-2xl">
@@ -297,7 +303,7 @@ const steps = [
             </p>
           </div>
           <a
-            href={scheduleUrl ?? withBase("/contacto/")}
+            href={scheduleUrl ?? withBase("/")}
             target={scheduleUrl ? "_blank" : undefined}
             rel={scheduleUrl ? "noopener noreferrer" : undefined}
             class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"

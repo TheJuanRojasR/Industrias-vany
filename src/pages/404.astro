@@ -1,6 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withBase } from "../lib/paths";
+
+const quickLinks = [
+  {
+    label: "Catálogo",
+    description: "Equipos industriales en acero inoxidable listos para cada proyecto.",
+    href: "/productos/",
+    icon: "catalog",
+  },
+  {
+    label: "Servicios",
+    description: "Fabricación a medida, instalación, entrega y mantenimiento.",
+    href: "/servicios/",
+    icon: "services",
+  },
+  {
+    label: "Nosotros",
+    description: "Conoce el taller, el proceso y el equipo detrás de cada fabricación.",
+    href: "/nosotros/",
+    icon: "about",
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -8,60 +29,164 @@ import { withBase } from "../lib/paths";
   description="La página que buscas no existe o cambió de dirección. Vuelve al inicio o explora el catálogo de Industrias Vany."
   noindex
 >
-  <section class="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-28">
-    <p
+  <section class="relative isolate overflow-hidden bg-gradient-to-br from-ink-950 via-brand-900 to-ink-950">
+    <div
       aria-hidden="true"
-      class="font-display text-7xl font-semibold tracking-tight text-brand-500 sm:text-8xl"
-    >
-      404
-    </p>
-    <h1 class="mt-4 font-display text-3xl font-semibold tracking-tight text-steel-950 sm:text-4xl">
-      Página no encontrada
-    </h1>
-    <p class="mt-4 max-w-lg text-base leading-7 text-steel-600">
-      La página que buscas no existe o cambió de dirección. Puedes volver al inicio o continuar
-      desde el catálogo.
-    </p>
+      class="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+      style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 56px 56px"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-500/10 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink-950 to-transparent"
+    ></div>
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a
-        href={withBase("/")}
-        class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+    <div class="mx-auto flex w-full max-w-4xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-24 lg:py-28">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-accent-500 uppercase">
+        Error 404
+      </p>
+      <p
+        aria-hidden="true"
+        class="mt-8 font-display text-[7rem] leading-none font-extrabold tracking-tight text-accent-500 sm:text-[9rem]"
       >
-        Volver al inicio
-      </a>
-      <a
-        href={withBase("/productos/")}
-        class="inline-flex min-h-12 items-center justify-center rounded-lg border border-steel-200 bg-white px-5 py-3 text-sm font-semibold text-steel-800 transition-colors hover:bg-steel-50"
-      >
-        Ver catálogo
-      </a>
+        404
+      </p>
+      <h1 class="mt-6 font-display text-3xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-4xl lg:text-5xl">
+        Esta página no existe
+      </h1>
+      <p class="mt-5 max-w-xl text-base leading-7 text-steel-300 sm:text-lg sm:leading-8">
+        Puede que la dirección haya cambiado o que el enlace esté incompleto. Vuelve al inicio o
+        encuentra lo que buscas desde nuestras secciones principales.
+      </p>
+
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a
+          href={withBase("/")}
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5 shrink-0"
+          >
+            <path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+          </svg>
+          Volver al inicio
+        </a>
+        <a
+          href={withBase("/productos/")}
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          Ver catálogo
+        </a>
+      </div>
     </div>
+  </section>
 
-    <nav aria-label="Enlaces útiles" class="mt-12 border-t border-steel-200 pt-6">
-      <p class="text-sm text-steel-500">También puedes visitar:</p>
-      <ul class="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
-        <li>
-          <a href={withBase("/servicios/")} class="text-brand-900 hover:underline">
-            Servicios
-          </a>
-        </li>
-        <li>
-          <a href={withBase("/nosotros/")} class="text-brand-900 hover:underline">
-            Nosotros
-          </a>
-        </li>
-        <li>
-          <a href={withBase("/contacto/")} class="text-brand-900 hover:underline">
-            Contacto
-          </a>
-        </li>
-        <li>
-          <a href={withBase("/preguntas-frecuentes/")} class="text-brand-900 hover:underline">
-            Preguntas frecuentes
-          </a>
-        </li>
+  <section aria-labelledby="not-found-links-title" class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="max-w-xl">
+        <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
+        <h2
+          id="not-found-links-title"
+          class="mt-6 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl"
+        >
+          Encuentra lo que buscas
+        </h2>
+        <p class="mt-4 text-base leading-7 text-steel-600">
+          Explora las secciones principales del sitio y continúa desde allí.
+        </p>
+      </div>
+
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        {quickLinks.map((link) => (
+          <li>
+            <a
+              href={withBase(link.href)}
+              class="group flex h-full flex-col rounded-2xl border border-steel-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-accent-200 hover:shadow-md"
+            >
+              <span class="flex size-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600 transition-colors group-hover:bg-accent-100">
+                {link.icon === "catalog" && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-6"
+                  >
+                    <path d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                  </svg>
+                )}
+                {link.icon === "services" && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-6"
+                  >
+                    <path d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
+                  </svg>
+                )}
+                {link.icon === "about" && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-6"
+                  >
+                    <path d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                  </svg>
+                )}
+              </span>
+              <h3 class="mt-5 flex items-center gap-2 font-display text-lg font-bold text-ink-950">
+                {link.label}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-4 text-accent-500 opacity-0 transition-opacity group-hover:opacity-100"
+                >
+                  <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </h3>
+              <p class="mt-2 text-sm leading-6 text-steel-600">{link.description}</p>
+            </a>
+          </li>
+        ))}
       </ul>
-    </nav>
+
+      <p class="mt-10 border-t border-steel-200 pt-6 text-sm text-steel-500">
+        ¿Buscas respuestas rápidas?{" "}
+        <a
+          href={withBase("/preguntas-frecuentes/")}
+          class="font-semibold text-brand-900 underline underline-offset-4 transition-colors hover:text-brand-700"
+        >
+          Visita las preguntas frecuentes
+        </a>
+      </p>
+    </div>
   </section>
 </BaseLayout>

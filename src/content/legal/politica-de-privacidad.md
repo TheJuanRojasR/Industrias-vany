@@ -1,14 +1,14 @@
 ---
 title: "Política de privacidad y tratamiento de datos personales"
 description: "Política de privacidad y tratamiento de datos personales de Industrias Vany."
-updated: "Pendiente de confirmar"
+updated: "27 de noviembre de 2026"
 ---
 
 ## 1. Responsable del tratamiento
 
-El responsable del tratamiento de los datos personales es **Industrias Vany**, identificada con NIT `[PENDIENTE]`, con domicilio en `[PENDIENTE]`, correo electrónico `[PENDIENTE]` y teléfono `[PENDIENTE]`.
+El responsable del tratamiento de los datos personales es **Industrias Vany**, identificada con NIT pendiente de confirmación, con domicilio en **Carrera 12C Sur N.º 50A-12**, correo electrónico [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com) y teléfono [+57 319 233 9500](tel:+573192339500).
 
-Canal de atención para asuntos de privacidad: `[PENDIENTE]`.
+Canal de atención para asuntos de privacidad: [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com) o WhatsApp [+57 319 233 9500](https://wa.me/573192339500).
 
 ## 2. Marco normativo
 
@@ -81,7 +81,7 @@ El titular tiene derecho a:
 
 ## 8. Cómo ejercer los derechos
 
-El titular puede ejercer sus derechos escribiendo a `[PENDIENTE]`, llamando al `[PENDIENTE]` o enviando una comunicación al domicilio `[PENDIENTE]`.
+El titular puede ejercer sus derechos escribiendo a [industriasvany2@gmail.com](mailto:industriasvany2@gmail.com), llamando o escribiendo por WhatsApp al [+57 319 233 9500](https://wa.me/573192339500) o enviando una comunicación al domicilio **Carrera 12C Sur N.º 50A-12**.
 
 La solicitud debe incluir:
 
