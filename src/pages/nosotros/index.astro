@@ -143,57 +143,65 @@ const differentiators = [
         Lo que nos diferencia
       </h2>
 
-      <ul class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-steel-200">
+      <ul class="mt-10 divide-y divide-steel-200 overflow-hidden rounded-2xl border border-steel-200 md:mt-12 md:grid md:grid-cols-3 md:gap-0 md:divide-x md:divide-y-0 md:rounded-none md:border-0">
         {differentiators.map((item) => (
-          <li class="md:px-8 md:first:pl-0 md:last:pr-0">
-            {item.icon === "tools" && (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-10 text-accent-500"
-              >
-                <path d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
-              </svg>
-            )}
-            {item.icon === "steel" && (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-10 text-accent-500"
-              >
-                <path d="M12 2.75 19.75 7v10L12 21.25 4.25 17V7L12 2.75Z" />
-                <path d="M12 21.25V12M12 12 4.25 7M12 12l7.75-5" />
-              </svg>
-            )}
-            {item.icon === "support" && (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-10 text-accent-500"
-              >
-                <path d="M4 13a8 8 0 0 1 16 0" />
-                <rect x="3" y="12.5" width="4" height="6" rx="2" />
-                <rect x="17" y="12.5" width="4" height="6" rx="2" />
-                <path d="M21 18.5v.5a3 3 0 0 1-3 3h-2" />
-              </svg>
-            )}
-            <h3 class="mt-4 font-display text-xl font-bold text-ink-950">{item.title}</h3>
-            <p class="mt-2 text-base leading-7 text-steel-600">{item.description}</p>
+          <li class="flex items-start gap-4 p-5 md:block md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-50 md:block md:size-auto md:rounded-none md:bg-transparent">
+              {item.icon === "tools" && (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-6 text-accent-500 md:size-10"
+                >
+                  <path d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
+                </svg>
+              )}
+              {item.icon === "steel" && (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-6 text-accent-500 md:size-10"
+                >
+                  <path d="M12 2.75 19.75 7v10L12 21.25 4.25 17V7L12 2.75Z" />
+                  <path d="M12 21.25V12M12 12 4.25 7M12 12l7.75-5" />
+                </svg>
+              )}
+              {item.icon === "support" && (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-6 text-accent-500 md:size-10"
+                >
+                  <path d="M4 13a8 8 0 0 1 16 0" />
+                  <rect x="3" y="12.5" width="4" height="6" rx="2" />
+                  <rect x="17" y="12.5" width="4" height="6" rx="2" />
+                  <path d="M21 18.5v.5a3 3 0 0 1-3 3h-2" />
+                </svg>
+              )}
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink-950 md:mt-4 md:text-xl">
+                {item.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-6 text-steel-600 md:mt-2 md:text-base md:leading-7">
+                {item.description}
+              </p>
+            </div>
           </li>
         ))}
       </ul>
