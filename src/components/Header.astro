@@ -1,31 +1,56 @@
 ---
 import { Image } from "astro:assets";
 import logoLight from "../assets/brand/logo-provisional-light.webp";
+import NavServiceIcon from "./NavServiceIcon.astro";
 import { SITE } from "../config/site";
 import { withBase } from "../lib/paths";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
 
-type NavChild = { href: string; label: string };
-type NavItem = { href: string; label: string; children?: NavChild[] };
+type ServiceMenuItem = {
+  href: string;
+  label: string;
+  summary: string;
+  icon: "ruler" | "truck" | "gear" | "layers";
+};
+
+type NavItem = {
+  href: string;
+  label: string;
+  children?: ServiceMenuItem[];
+};
+
+const services: ServiceMenuItem[] = [
+  {
+    href: "/servicios/fabricacion-a-medida/",
+    label: "Fabricación a medida",
+    summary: "Equipos y muebles de acero a medida.",
+    icon: "ruler",
+  },
+  {
+    href: "/servicios/instalacion-entrega/",
+    label: "Instalación y entrega",
+    summary: "Montaje, entrega y puesta en marcha.",
+    icon: "truck",
+  },
+  {
+    href: "/servicios/mantenimiento/",
+    label: "Mantenimiento",
+    summary: "Servicio preventivo y correctivo.",
+    icon: "gear",
+  },
+  {
+    href: "/servicios/equipamiento-integral/",
+    label: "Equipamiento integral",
+    summary: "Proyectos completos para tu cocina.",
+    icon: "layers",
+  },
+];
 
 const navigation: NavItem[] = [
   { href: "/", label: "Inicio" },
   { href: "/nosotros/", label: "Nosotros" },
-  {
-    href: "/servicios/",
-    label: "Servicios",
-    children: [
-      { href: "/servicios/", label: "Todos los servicios" },
-      { href: "/servicios/fabricacion-a-medida/", label: "Fabricación a medida" },
-      { href: "/servicios/instalacion-entrega/", label: "Instalación y entrega" },
-      { href: "/servicios/mantenimiento/", label: "Mantenimiento" },
-      { href: "/servicios/equipamiento-integral/", label: "Equipamiento integral" },
-    ],
-  },
-  {
-    href: "/productos/",
-    label: "Productos",
-  },
+  { href: "/servicios/", label: "Servicios", children: services },
+  { href: "/productos/", label: "Productos" },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -36,42 +61,65 @@ function isActive(href: string): boolean {
   const target = withBase(href);
   return href === "/" ? currentPath === target : currentPath.startsWith(target);
 }
+
+const navLinkClass = (href: string) =>
+  [
+    "relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+    isActive(href)
+      ? "text-white after:absolute after:inset-x-3.5 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-accent-500"
+      : "text-white/70 hover:bg-white/5 hover:text-white",
+  ].join(" ");
 ---
 
 <header class="sticky top-0 z-50 border-b border-white/10 bg-ink-950/95 text-white backdrop-blur">
-  <div class="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-6">
-      <a href={withBase("/")} aria-label={`${SITE.name} — Inicio`} class="flex items-center">
-        <Image
-          src={logoLight}
-          alt="Industrias Vany"
-          width={800}
-          height={210}
-          class="h-10 w-auto object-contain"
-        />
-      </a>
-      <span aria-hidden="true" class="hidden h-10 w-px bg-white/15 lg:block"></span>
-    </div>
+  <div class="relative mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a href={withBase("/")} aria-label={`${SITE.name} — Inicio`} class="flex items-center">
+      <Image
+        src={logoLight}
+        alt="Industrias Vany"
+        width={800}
+        height={210}
+        class="h-10 w-auto object-contain"
+      />
+    </a>
 
-    <nav aria-label="Navegación principal" class="hidden items-center gap-1 lg:flex">
+    <nav
+      aria-label="Navegación principal"
+      class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
+    >
       {navigation.map((item) =>
         item.children ? (
-          <details class="group relative" data-nav-dropdown>
-            <summary
+          <div
+            class:list={[
+              "group relative inline-flex items-center rounded-lg transition-colors",
+              isActive(item.href)
+                ? "text-white"
+                : "text-white/70 hover:bg-white/5 hover:text-white",
+            ]}
+            data-nav-dropdown
+            data-open="false"
+          >
+            <a
+              href={withBase(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
-              class:list={[
-                "relative inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors [&::-webkit-details-marker]:hidden",
-                isActive(item.href)
-                  ? "text-white after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-accent-500"
-                  : "text-white/75 hover:text-white",
-              ]}
+              data-nav-dropdown-label
+              class="inline-flex items-center py-2 pr-1 pl-3.5 text-sm font-medium"
             >
               {item.label}
+            </a>
+            <button
+              type="button"
+              data-nav-dropdown-trigger
+              aria-expanded="false"
+              aria-controls="desktop-services-menu"
+              aria-label="Abrir el submenú de Servicios"
+              class="inline-flex cursor-pointer items-center py-2 pr-2.5 pl-1 text-white/50 transition-colors hover:text-white"
+            >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 20 20"
                 fill="none"
-                class="size-3.5 transition-transform group-open:rotate-180"
+                class="size-3.5 transition-transform duration-200 group-data-[open=true]:rotate-180 group-data-[open=true]:text-white"
               >
                 <path
                   d="m5 7.5 5 5 5-5"
@@ -81,30 +129,70 @@ function isActive(href: string): boolean {
                   stroke-linejoin="round"
                 />
               </svg>
-            </summary>
-            <div class="absolute top-full left-0 z-50 w-60 pt-4">
-              <div class="rounded-xl border border-steel-200 bg-white p-2 shadow-xl">
-                {item.children.map((child) => (
+            </button>
+            {isActive(item.href) && (
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-accent-500"
+              ></span>
+            )}
+
+            <div class="absolute top-full left-1/2 z-50 hidden w-[min(35rem,calc(100vw-3rem))] -translate-x-1/2 pt-7 group-data-[open=true]:block">
+              <div
+                id="desktop-services-menu"
+                class="nav-dropdown-panel overflow-hidden rounded-2xl border border-white/10 bg-ink-950 shadow-[0_28px_90px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/5"
+              >
+                <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
+                  <p class="text-[10px] font-semibold tracking-[0.22em] text-white/40 uppercase">
+                    Servicios
+                  </p>
                   <a
-                    href={withBase(child.href)}
-                    class="block rounded-lg px-3 py-2 text-sm text-steel-700 transition-colors hover:bg-steel-50 hover:text-brand-900"
+                    href={withBase("/servicios/")}
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-accent-400 transition-colors hover:text-accent-300"
                   >
-                    {child.label}
+                    Ver todos
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-3.5">
+                      <path
+                        d="M4 10h12m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
                   </a>
-                ))}
+                </div>
+
+                <ul class="grid gap-0.5 p-2 sm:grid-cols-2">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={withBase(child.href)}
+                        class="group/item flex h-full items-start gap-3 rounded-xl p-3 transition-colors hover:bg-white/[0.06]"
+                      >
+                        <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-500/10 text-accent-400 ring-1 ring-accent-500/20 ring-inset transition-colors group-hover/item:bg-accent-500/15">
+                          <NavServiceIcon name={child.icon} class="size-[18px]" />
+                        </span>
+                        <span class="min-w-0">
+                          <span class="block text-sm font-semibold text-white/90 transition-colors group-hover/item:text-white">
+                            {child.label}
+                          </span>
+                          <span class="mt-0.5 block text-xs leading-5 text-white/45">
+                            {child.summary}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </details>
+          </div>
         ) : (
           <a
             href={withBase(item.href)}
             aria-current={isActive(item.href) ? "page" : undefined}
-            class:list={[
-              "relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              isActive(item.href)
-                ? "text-white after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-accent-500"
-                : "text-white/75 hover:text-white",
-            ]}
+            class={navLinkClass(item.href)}
           >
             {item.label}
           </a>
@@ -112,7 +200,7 @@ function isActive(href: string): boolean {
       )}
     </nav>
 
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2">
       <a
         href={contactHref}
         target={quoteUrl ? "_blank" : undefined}
@@ -125,167 +213,109 @@ function isActive(href: string): boolean {
         Cotizar ahora
       </a>
 
-      <details class="relative lg:hidden">
+      <details class="group/menu lg:hidden" data-mobile-menu>
         <summary
-          aria-label="Abrir navegación"
-          class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:bg-white/5 [&::-webkit-details-marker]:hidden"
+          aria-label="Abrir y cerrar el menú de navegación"
+          aria-controls="mobile-navigation"
+          class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white [&::-webkit-details-marker]:hidden"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-5">
-            <path
-              d="M4 7h16M4 12h16M4 17h16"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-          </svg>
+          <span aria-hidden="true" class="relative block h-3.5 w-5">
+            <span class="absolute inset-x-0 top-0 h-0.5 rounded-full bg-current transition duration-300 group-open/menu:translate-y-[6px] group-open/menu:rotate-45"></span>
+            <span class="absolute inset-x-0 top-1.5 h-0.5 rounded-full bg-current transition duration-300 group-open/menu:opacity-0"></span>
+            <span class="absolute inset-x-0 top-3 h-0.5 rounded-full bg-current transition duration-300 group-open/menu:-translate-y-[6px] group-open/menu:-rotate-45"></span>
+          </span>
         </summary>
 
-        <div class="absolute top-full right-0 z-50 mt-3 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-white/10 bg-ink-950 p-2 shadow-2xl">
-          <nav aria-label="Navegación móvil" class="grid gap-1">
-            <a
-              href={withBase("/")}
-              aria-current={isActive("/") ? "page" : undefined}
-              class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                class="size-5 shrink-0 text-accent-500"
-              >
-                <path
-                  d="m4 10.5 8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              Inicio
-            </a>
+        <div
+          id="mobile-navigation"
+          class="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] min-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-ink-950 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
+        >
+          <div class="nav-mobile-panel relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-accent-500/10 blur-3xl"
+            ></div>
 
-            <a
-              href={withBase("/nosotros/")}
-              aria-current={isActive("/nosotros/") ? "page" : undefined}
-              class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
+            <nav
+              aria-label="Navegación móvil"
+              class="relative mx-auto max-w-3xl px-4 pt-2 pb-10 sm:px-6"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                class="size-5 shrink-0 text-accent-500"
-              >
-                <path
-                  d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <circle cx="10" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.6" />
-                <path
-                  d="M20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15 4.2a3.5 3.5 0 0 1 0 6.6"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                />
-              </svg>
-              Nosotros
-            </a>
+              <p class="px-3 pt-5 pb-3 text-[10px] font-semibold tracking-[0.24em] text-white/35 uppercase">
+                Navegación
+              </p>
 
-            <details class="group/svc">
-              <summary class="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
-                <span class="flex items-center gap-3">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    class="size-5 shrink-0 text-accent-500"
-                  >
-                    <path
-                      d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.2-2.2 2.4-2.4Z"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  Servicios
-                </span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  class="size-4 shrink-0 transition-transform group-open/svc:rotate-180"
-                >
-                  <path
-                    d="m6 9 6 6 6-6"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </summary>
-              <div class="mb-1 ml-8 grid gap-1 border-l border-white/10 pl-3">
-                {navigation
-                  .find((item) => item.href === "/servicios/")
-                  ?.children?.map((child) => (
+              <ul class="divide-y divide-white/5 border-y border-white/10">
+                {navigation.map((item, index) => (
+                  <li>
                     <a
-                      href={withBase(child.href)}
-                      class="rounded-lg px-3 py-2 text-sm text-white/65 transition-colors hover:bg-white/5 hover:text-white"
+                      href={withBase(item.href)}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      class:list={[
+                        "group/link flex items-center justify-between gap-4 px-3 py-4 transition-colors",
+                        isActive(item.href) ? "text-white" : "text-white/70 hover:text-white",
+                      ]}
                     >
-                      {child.label}
+                      <span class="flex items-baseline gap-4">
+                        <span
+                          class:list={[
+                            "text-[11px] font-medium tabular-nums",
+                            isActive(item.href) ? "text-accent-400" : "text-white/30",
+                          ]}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span class="font-display text-[1.65rem] font-semibold tracking-tight">
+                          {item.label}
+                        </span>
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        class="size-4 shrink-0 text-white/25 transition group-hover/link:translate-x-0.5 group-hover/link:text-white/60"
+                      >
+                        <path
+                          d="M4 10h12m0 0-4-4m4 4-4 4"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
                     </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="pt-7">
+                <p class="px-3 text-[10px] font-semibold tracking-[0.24em] text-white/35 uppercase">
+                  Servicios
+                </p>
+                <ul class="mt-2 grid gap-1 sm:grid-cols-2">
+                  {services.map((service) => (
+                    <li>
+                      <a
+                        href={withBase(service.href)}
+                        aria-current={isActive(service.href) ? "page" : undefined}
+                        class:list={[
+                          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
+                          isActive(service.href)
+                            ? "bg-white/[0.06] text-white"
+                            : "text-white/60 hover:bg-white/[0.05] hover:text-white",
+                        ]}
+                      >
+                        <NavServiceIcon
+                          name={service.icon}
+                          class="size-[18px] shrink-0 text-accent-400/80"
+                        />
+                        {service.label}
+                      </a>
+                    </li>
                   ))}
+                </ul>
               </div>
-            </details>
-
-            <a
-              href={withBase("/productos/")}
-              aria-current={isActive("/productos/") ? "page" : undefined}
-              class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                class="size-5 shrink-0 text-accent-500"
-              >
-                <rect
-                  x="6"
-                  y="3"
-                  width="12"
-                  height="18"
-                  rx="2"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                />
-                <path
-                  d="M6 10h12M9 6.5v1.5M9 13.5v2"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                />
-              </svg>
-              Productos
-            </a>
-
-            <a
-              href={contactHref}
-              target={quoteUrl ? "_blank" : undefined}
-              rel={quoteUrl ? "noopener noreferrer" : undefined}
-              class="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent-500 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="size-4 shrink-0"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
-              </svg>
-              Cotizar ahora
-            </a>
-          </nav>
+            </nav>
+          </div>
         </div>
       </details>
     </div>
@@ -293,7 +323,68 @@ function isActive(href: string): boolean {
 </header>
 
 <script>
-  const dropdowns = document.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]");
+  const desktopDropdowns = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-nav-dropdown]"),
+  );
+  const mobileMenu = document.querySelector<HTMLDetailsElement>("[data-mobile-menu]");
+  const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const desktopViewport = window.matchMedia("(min-width: 1024px)");
+  let closeTimer: number | undefined;
+
+  const setDesktopDropdown = (dropdown: HTMLElement, open: boolean) => {
+    dropdown.dataset.open = String(open);
+    dropdown
+      .querySelector<HTMLButtonElement>("[data-nav-dropdown-trigger]")
+      ?.setAttribute("aria-expanded", String(open));
+  };
+
+  const closeDesktopDropdowns = () => {
+    desktopDropdowns.forEach((dropdown) => {
+      setDesktopDropdown(dropdown, false);
+    });
+  };
+
+  desktopDropdowns.forEach((dropdown) => {
+    const trigger = dropdown.querySelector<HTMLButtonElement>("[data-nav-dropdown-trigger]");
+
+    trigger?.addEventListener("click", () => {
+      setDesktopDropdown(dropdown, dropdown.dataset.open !== "true");
+    });
+
+    dropdown.addEventListener("pointerenter", (event) => {
+      if (!hoverCapable.matches || event.pointerType !== "mouse") {
+        return;
+      }
+
+      window.clearTimeout(closeTimer);
+      desktopDropdowns.forEach((other) => {
+        if (other !== dropdown) {
+          setDesktopDropdown(other, false);
+        }
+      });
+      setDesktopDropdown(dropdown, true);
+    });
+
+    dropdown.addEventListener("pointerleave", (event) => {
+      if (!hoverCapable.matches || event.pointerType !== "mouse") {
+        return;
+      }
+
+      closeTimer = window.setTimeout(() => {
+        setDesktopDropdown(dropdown, false);
+      }, 150);
+    });
+
+    dropdown.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+
+      if (next instanceof Node && dropdown.contains(next)) {
+        return;
+      }
+
+      setDesktopDropdown(dropdown, false);
+    });
+  });
 
   document.addEventListener("click", (event) => {
     const target = event.target;
@@ -302,9 +393,9 @@ function isActive(href: string): boolean {
       return;
     }
 
-    dropdowns.forEach((dropdown) => {
-      if (dropdown.open && !dropdown.contains(target)) {
-        dropdown.open = false;
+    desktopDropdowns.forEach((dropdown) => {
+      if (dropdown.dataset.open === "true" && !dropdown.contains(target)) {
+        setDesktopDropdown(dropdown, false);
       }
     });
   });
@@ -314,13 +405,56 @@ function isActive(href: string): boolean {
       return;
     }
 
-    dropdowns.forEach((dropdown) => {
-      if (!dropdown.open) {
+    desktopDropdowns.forEach((dropdown) => {
+      if (dropdown.dataset.open !== "true") {
         return;
       }
 
-      dropdown.open = false;
-      dropdown.querySelector("summary")?.focus();
+      setDesktopDropdown(dropdown, false);
+      dropdown.querySelector<HTMLButtonElement>("[data-nav-dropdown-trigger]")?.focus();
     });
+
+    if (mobileMenu?.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector("summary")?.focus();
+    }
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      closeDesktopDropdowns();
+    },
+    { passive: true },
+  );
+
+  if (mobileMenu) {
+    const syncScrollLock = () => {
+      document.body.classList.toggle("overflow-hidden", mobileMenu.open);
+    };
+
+    mobileMenu.addEventListener("toggle", () => {
+      syncScrollLock();
+
+      if (mobileMenu.open) {
+        closeDesktopDropdowns();
+      }
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.open = false;
+      });
+    });
+  }
+
+  desktopViewport.addEventListener("change", (event) => {
+    if (event.matches) {
+      if (mobileMenu?.open) {
+        mobileMenu.open = false;
+      }
+    } else {
+      closeDesktopDropdowns();
+    }
   });
 </script>

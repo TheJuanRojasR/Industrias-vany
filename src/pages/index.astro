@@ -6,8 +6,7 @@ import heroNevera from "../assets/hero/hero-nevera-detalle.webp";
 import heroLineaEquipos from "../assets/hero/hero-linea-equipos.webp";
 import refrigerationImage from "../assets/categories/refrigeracion.webp";
 import cookingImage from "../assets/categories/coccion.webp";
-// Temporary reference photos from the demo catalog until the client sends its own.
-import mobiliarioImage from "../assets/categories/mobiliario-vitrina.webp";
+import mobiliarioImage from "../assets/servicios/fabricacion-a-medida/mesones-estructuras.webp";
 import ctaImage from "../assets/cta/cta-cocina.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryCard from "../components/CategoryCard.astro";
@@ -69,24 +68,23 @@ const heroSlides = [
 const homeCategories = [
   {
     slug: "refrigeracion",
+    href: "/productos/?categoria=refrigeracion",
     summary: "Neveras verticales, horizontales, exhibidoras y vitrinas",
     image: refrigerationImage,
   },
   {
     slug: "coccion",
+    href: "/productos/?categoria=coccion",
     summary: "Planchas industriales para cocinas profesionales",
     image: cookingImage,
   },
   {
     slug: "mobiliario",
+    href: "/servicios/fabricacion-a-medida/",
     summary: "Mesones, estantes y soluciones en acero inoxidable",
     image: mobiliarioImage,
   },
 ] as const;
-
-const visibleHomeCategories = homeCategories.filter((category) =>
-  products.some((product) => product.data.category === category.slug),
-);
 ---
 
 <BaseLayout
@@ -169,7 +167,7 @@ const visibleHomeCategories = homeCategories.filter((category) =>
       <div
         role="group"
         aria-label="Imágenes destacadas"
-        class="absolute inset-x-0 bottom-8 z-10 flex items-center justify-center gap-2"
+        class="absolute inset-x-0 bottom-14 z-10 flex items-center justify-center gap-2"
       >
         {heroSlides.map((_, index) => (
           <button
@@ -260,6 +258,51 @@ const visibleHomeCategories = homeCategories.filter((category) =>
     }
   </script>
 
+  <section aria-labelledby="stats-title" class="relative flow-root bg-steel-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="relative -mt-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-ink-950 via-[#0e1930] to-ink-950 shadow-[0_28px_60px_-24px_rgba(0,0,0,0.5)]">
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-500/70 to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-24 right-1/4 size-64 rounded-full bg-accent-500/5 blur-2xl"
+        ></div>
+
+        <h2 id="stats-title" class="sr-only">
+          Industrias Vany en cifras
+        </h2>
+        <dl class="relative grid gap-9 px-6 py-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/10 sm:px-2 sm:py-12">
+          <div class="relative flex flex-col items-center text-center after:absolute after:inset-x-0 after:-top-[18px] after:h-px after:bg-white/10 first:after:hidden sm:px-8 sm:after:hidden">
+            <dt class="order-2 mt-2 text-xs font-semibold tracking-[0.18em] text-steel-300 uppercase">
+              Años de experiencia
+            </dt>
+            <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              15<span class="text-accent-500">+</span>
+            </dd>
+          </div>
+          <div class="relative flex flex-col items-center text-center after:absolute after:inset-x-0 after:-top-[18px] after:h-px after:bg-white/10 first:after:hidden sm:px-8 sm:after:hidden">
+            <dt class="order-2 mt-2 text-xs font-semibold tracking-[0.18em] text-steel-300 uppercase">
+              Equipos fabricados
+            </dt>
+            <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              500<span class="text-accent-500">+</span>
+            </dd>
+          </div>
+          <div class="relative flex flex-col items-center text-center after:absolute after:inset-x-0 after:-top-[18px] after:h-px after:bg-white/10 first:after:hidden sm:px-8 sm:after:hidden">
+            <dt class="order-2 mt-2 text-xs font-semibold tracking-[0.18em] text-steel-300 uppercase">
+              Clientes
+            </dt>
+            <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              50<span class="text-accent-500">+</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section id="categorias" aria-labelledby="categories-title" class="bg-steel-50">
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div class="text-center">
@@ -274,15 +317,10 @@ const visibleHomeCategories = homeCategories.filter((category) =>
         </h2>
       </div>
 
-      <ul
-        class:list={[
-          "mt-12 grid gap-5 sm:grid-cols-2",
-          visibleHomeCategories.length > 2 && "lg:grid-cols-3",
-        ]}
-      >
-        {visibleHomeCategories.map((category) => (
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {homeCategories.map((category) => (
           <CategoryCard
-            href={`/productos/?categoria=${category.slug}`}
+            href={category.href}
             name={getCategoryName(category.slug)}
             summary={category.summary}
             image={category.image}
