@@ -5,6 +5,7 @@ import ProductCard from "../../components/ProductCard.astro";
 import { COOLING_TYPES, PRODUCT_CATEGORIES, PRODUCT_TYPES } from "../../config/catalog";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
+import { buildWhatsAppUrl } from "../../lib/whatsapp";
 
 const products = await getCollection("products", ({ data }) =>
   import.meta.env.PROD ? data.draft !== true : true,
@@ -14,6 +15,10 @@ const sortedProducts = [...products].sort((a, b) => a.data.name.localeCompare(b.
 
 const noindex =
   import.meta.env.DEV || products.length === 0 || products.every(({ data }) => data.sample);
+
+const heroQuoteUrl = buildWhatsAppUrl(
+  "Hola, quisiera cotizar un equipo del catálogo de Industrias Vany.",
+);
 ---
 
 <BaseLayout
@@ -21,49 +26,70 @@ const noindex =
   description="Explora las líneas de refrigeración, cocción y mobiliario de Industrias Vany. Todos los productos se cotizan por WhatsApp."
   noindex={noindex}
 >
-  <section class="border-b border-steel-200 bg-steel-50">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-      <nav aria-label="Migas de pan" class="text-sm text-steel-500">
-        <ol class="flex items-center gap-2">
-          <li>
-            <a href={withBase("/")} class="hover:text-steel-950">
-              Inicio
-            </a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-steel-700">
-            Productos
-          </li>
-        </ol>
-      </nav>
-
-      <p class="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Catálogo</p>
-      <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-steel-950 sm:text-5xl">
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
+      <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
+      <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
+        Productos
+      </p>
+      <h1 class="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-ink-950 text-balance sm:text-5xl lg:text-6xl">
         Equipos industriales en acero inoxidable
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg">
+      <p class="mt-6 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
         Busca y filtra por categoría, tipo de equipo y tipo de frío. Todos los productos se ofrecen
         para cotización, sin precios publicados.
       </p>
+      <a
+        href={heroQuoteUrl ?? withBase("/contacto/")}
+        target={heroQuoteUrl ? "_blank" : undefined}
+        rel={heroQuoteUrl ? "noopener noreferrer" : undefined}
+        class="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+      >
+        Cotizar por WhatsApp
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+          <path
+            d="m7 4 6 6-6 6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
     </div>
   </section>
 
-  <section aria-labelledby="catalog-title" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <h2 id="catalog-title" class="sr-only">
-      Buscar y filtrar productos
-    </h2>
-    <CatalogFilters
-      categories={PRODUCT_CATEGORIES}
-      productTypes={PRODUCT_TYPES}
-      coolingTypes={COOLING_TYPES}
-    />
+  <section
+    aria-labelledby="catalog-title"
+    class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+  >
+    <div class="text-center">
+      <div aria-hidden="true" class="mx-auto h-1 w-12 rounded-full bg-accent-500"></div>
+      <h2
+        id="catalog-title"
+        class="mt-5 font-display text-3xl font-extrabold tracking-tight text-ink-950 sm:text-4xl lg:text-5xl"
+      >
+        Nuestros productos
+      </h2>
+      <p class="mt-3 text-base text-steel-600 sm:text-lg">
+        Busca y filtra hasta encontrar el equipo que necesitas
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <CatalogFilters
+        categories={PRODUCT_CATEGORIES}
+        productTypes={PRODUCT_TYPES}
+        coolingTypes={COOLING_TYPES}
+      />
+    </div>
 
     {products.length > 0 ? (
       <>
         <p data-results-count aria-live="polite" class="mt-6 text-sm text-steel-600">
           {products.length} productos
         </p>
-        <ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-product-grid class="mt-5 grid scroll-mt-28 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {sortedProducts.map((product) => (
             <ProductCard product={product} />
           ))}
@@ -73,17 +99,20 @@ const noindex =
           hidden
           class="mt-8 rounded-xl border border-dashed border-steel-300 bg-steel-50 px-6 py-12 text-center"
         >
-          <h2 class="font-display text-xl font-semibold text-steel-950">
+          <h2 class="font-display text-xl font-bold text-ink-950">
             No encontramos productos con esos filtros
           </h2>
           <p class="mt-2 text-sm text-steel-600">Prueba con otra búsqueda o limpia los filtros.</p>
         </div>
+        <nav
+          data-pagination
+          aria-label="Paginación del catálogo"
+          class="mt-10 hidden flex-wrap items-center justify-center gap-2"
+        ></nav>
       </>
     ) : (
       <div class="mt-8 rounded-xl border border-dashed border-steel-300 bg-steel-50 px-6 py-14 text-center">
-        <h2 class="font-display text-xl font-semibold text-steel-950">
-          El catálogo se está preparando
-        </h2>
+        <h2 class="font-display text-xl font-bold text-ink-950">El catálogo se está preparando</h2>
         <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-steel-600">
           Las fichas reales se publicarán cuando recibamos los modelos, las especificaciones y las
           imágenes del cliente.

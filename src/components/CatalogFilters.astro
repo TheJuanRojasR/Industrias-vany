@@ -26,7 +26,7 @@ const { categories, productTypes, coolingTypes } = Astro.props;
       name="search"
       placeholder="Nombre o descripción"
       autocomplete="off"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 placeholder:text-steel-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-100"
+      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 placeholder:text-steel-400 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
     />
   </div>
 
@@ -38,7 +38,7 @@ const { categories, productTypes, coolingTypes } = Astro.props;
       id="catalog-category"
       data-filter-category
       name="category"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-100"
+      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
     >
       <option value="">Todas las categorías</option>
       {categories.map((category) => (
@@ -55,7 +55,7 @@ const { categories, productTypes, coolingTypes } = Astro.props;
       id="catalog-type"
       data-filter-type
       name="productType"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-100"
+      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
     >
       <option value="">Todos los tipos</option>
       {productTypes.map((productType) => (
@@ -72,7 +72,7 @@ const { categories, productTypes, coolingTypes } = Astro.props;
       id="catalog-cooling"
       data-filter-cooling
       name="coolingType"
-      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-100"
+      class="min-h-11 w-full rounded-lg border border-steel-300 bg-white px-3 text-sm text-steel-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100"
     >
       <option value="">Todos los tipos de frío</option>
       {coolingTypes.map((coolingType) => (
@@ -84,7 +84,7 @@ const { categories, productTypes, coolingTypes } = Astro.props;
   <div class="sm:col-span-2 lg:col-span-4">
     <button
       type="reset"
-      class="min-h-10 rounded-lg px-3 text-sm font-semibold text-brand-900 hover:bg-brand-50"
+      class="min-h-10 rounded-lg px-3 text-sm font-semibold text-accent-700 hover:bg-accent-50"
     >
       Limpiar filtros
     </button>
