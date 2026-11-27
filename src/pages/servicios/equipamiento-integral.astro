@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import equipoProcesoImage from "../../assets/servicios/equipamiento-integral/equipo-proceso.webp";
 import heroImage from "../../assets/servicios/equipamiento-integral/hero-cocina.webp";
 import planificacionImage from "../../assets/servicios/equipamiento-integral/planificacion.webp";
+import BackLink from "../../components/BackLink.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildServiceSchema } from "../../lib/service-schema";
@@ -94,6 +95,9 @@ const steps = [
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="bg-white">
     <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <div class="mb-8">
+        <BackLink href="/servicios/" label="Volver a servicios" />
+      </div>
       <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">

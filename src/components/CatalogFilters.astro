@@ -44,7 +44,7 @@ const { categories, productTypes, coolingTypes } = Astro.props;
 
       <div aria-hidden="true" class="hidden w-px shrink-0 bg-steel-200 lg:block"></div>
 
-      <div class="grid gap-3 sm:grid-cols-3 lg:flex lg:flex-[1.65]">
+      <div data-select-group class="grid gap-3 sm:grid-cols-3 lg:flex lg:flex-[1.65]">
         <CatalogSelect
           id="catalog-category"
           label="Categoría"

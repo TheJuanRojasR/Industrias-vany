@@ -1,4 +1,9 @@
-import { matchesCatalogProduct } from "../lib/catalog-filter.mjs";
+import { PRODUCT_TYPES } from "../config/catalog";
+import {
+  getProductTypeSlugsForCategory,
+  matchesCatalogProduct,
+  shouldShowCoolingFilter,
+} from "../lib/catalog-filter.mjs";
 
 const PAGE_SIZE = 9;
 
@@ -22,6 +27,7 @@ function setupCustomSelect(wrapper: HTMLElement): void {
   }
 
   const options = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+  const visibleOptions = (): HTMLElement[] => options.filter((option) => !option.hidden);
   const isOpen = (): boolean => !list.classList.contains("hidden");
 
   function sync(): void {
@@ -49,7 +55,8 @@ function setupCustomSelect(wrapper: HTMLElement): void {
     trigger!.setAttribute("aria-expanded", "true");
     chevron?.classList.add("rotate-180");
     const selected =
-      options.find((option) => option.dataset.value === (input?.value ?? "")) ?? options[0];
+      visibleOptions().find((option) => option.dataset.value === (input?.value ?? "")) ??
+      visibleOptions()[0];
     selected?.focus();
   }
 
@@ -71,7 +78,7 @@ function setupCustomSelect(wrapper: HTMLElement): void {
     }
   });
 
-  for (const [index, option] of options.entries()) {
+  for (const option of options) {
     option.tabIndex = -1;
     option.addEventListener("click", () => selectOption(option));
     option.addEventListener("keydown", (event) => {
@@ -80,10 +87,12 @@ function setupCustomSelect(wrapper: HTMLElement): void {
         selectOption(option);
       } else if (event.key === "ArrowDown") {
         event.preventDefault();
-        options[Math.min(index + 1, options.length - 1)]?.focus();
+        const visible = visibleOptions();
+        visible[visible.indexOf(option) + 1]?.focus();
       } else if (event.key === "ArrowUp") {
         event.preventDefault();
-        options[Math.max(index - 1, 0)]?.focus();
+        const visible = visibleOptions();
+        visible[visible.indexOf(option) - 1]?.focus();
       } else if (event.key === "Escape") {
         close();
         trigger.focus();
@@ -121,7 +130,17 @@ if (form) {
   const categoryInput = form.querySelector<HTMLInputElement>("[data-filter-category]");
   const productTypeInput = form.querySelector<HTMLInputElement>("[data-filter-type]");
   const coolingTypeInput = form.querySelector<HTMLInputElement>("[data-filter-cooling]");
+  const productTypeOptions = Array.from(
+    productTypeInput?.closest("[data-select]")?.querySelectorAll<HTMLElement>('[role="option"]') ??
+      [],
+  );
   const productCards = Array.from(document.querySelectorAll<HTMLElement>("[data-product-card]"));
+  const catalogProducts = productCards.map((card) => ({
+    category: card.dataset.category ?? "",
+    coolingTypes: card.dataset.coolingTypes?.split(/\s+/).filter(Boolean) ?? [],
+  }));
+  const coolingTypeSelect = coolingTypeInput?.closest<HTMLElement>("[data-select]");
+  const selectGroup = form.querySelector<HTMLElement>("[data-select-group]");
   const resultCount = document.querySelector<HTMLElement>("[data-results-count]");
   const emptyResults = document.querySelector<HTMLElement>("[data-empty-results]");
   const pagination = document.querySelector<HTMLElement>("[data-pagination]");
@@ -316,10 +335,51 @@ if (form) {
     activeFilters.append(clearAll);
   }
 
+  function syncProductTypeOptions(category: string): void {
+    if (!productTypeInput || productTypeOptions.length === 0) {
+      return;
+    }
+
+    const visibleSlugs = new Set(getProductTypeSlugsForCategory(PRODUCT_TYPES, category));
+
+    for (const option of productTypeOptions) {
+      const value = option.dataset.value ?? "";
+      option.hidden = Boolean(value) && !visibleSlugs.has(value);
+    }
+
+    if (productTypeInput.value && !visibleSlugs.has(productTypeInput.value)) {
+      productTypeInput.value = "";
+      productTypeInput.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+
+  function syncCoolingTypeFilter(category: string): void {
+    if (!coolingTypeInput || !coolingTypeSelect) {
+      return;
+    }
+
+    const visible = shouldShowCoolingFilter(catalogProducts, category);
+    coolingTypeSelect.hidden = !visible;
+
+    if (selectGroup) {
+      selectGroup.classList.toggle("sm:grid-cols-2", !visible);
+      selectGroup.classList.toggle("sm:grid-cols-3", visible);
+    }
+
+    if (!visible && coolingTypeInput.value) {
+      coolingTypeInput.value = "";
+      coolingTypeInput.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+
   function updateResults(): void {
+    const category = categoryInput?.value ?? "";
+    syncProductTypeOptions(category);
+    syncCoolingTypeFilter(category);
+
     const filters = {
       search: searchInput?.value ?? "",
-      category: categoryInput?.value ?? "",
+      category,
       productType: productTypeInput?.value ?? "",
       coolingType: coolingTypeInput?.value ?? "",
     };
@@ -369,6 +429,23 @@ if (form) {
     }
     requestAnimationFrame(updateResults);
   });
+
+  const searchParams = new URLSearchParams(window.location.search);
+  const initialFilterValues = [
+    { input: searchInput, value: searchParams.get("q") ?? "" },
+    { input: categoryInput, value: searchParams.get("categoria") ?? "" },
+    { input: productTypeInput, value: searchParams.get("tipo") ?? "" },
+    { input: coolingTypeInput, value: searchParams.get("frio") ?? "" },
+  ];
+
+  for (const { input, value } of initialFilterValues) {
+    if (!input || !value) {
+      continue;
+    }
+
+    input.value = value;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
 
   updateResults();
 }

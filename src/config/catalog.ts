@@ -28,7 +28,9 @@ export const CATEGORY_SLUGS = PRODUCT_CATEGORIES.map((category) => category.slug
 export const PRODUCT_TYPES = [
   { slug: "neveras-verticales", name: "Neveras verticales", category: "refrigeracion" },
   { slug: "neveras-horizontales", name: "Neveras horizontales", category: "refrigeracion" },
+  { slug: "neveras-exhibidoras", name: "Neveras exhibidoras", category: "refrigeracion" },
   { slug: "vitrinas-refrigeradas", name: "Vitrinas refrigeradas", category: "refrigeracion" },
+  { slug: "barras-refrigeradas", name: "Barras refrigeradas", category: "refrigeracion" },
   { slug: "neveras-carniceras", name: "Neveras carniceras", category: "refrigeracion" },
   { slug: "neveras-para-helado", name: "Neveras para helado", category: "refrigeracion" },
   {

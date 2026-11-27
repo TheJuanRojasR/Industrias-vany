@@ -49,21 +49,42 @@ const differentiators = [
   noindex
 >
   <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
-  <section class="relative isolate overflow-hidden bg-ink-950">
-    <Image
-      src={heroImage}
-      alt=""
-      widths={[800, 1200, 1800]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-      class="absolute inset-0 -z-20 h-full w-full object-cover object-[center_35%]"
-    />
+  <section class="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-ink-950 via-brand-900 to-ink-950 sm:min-h-[491px] lg:min-h-[561px]">
+    <div aria-hidden="true" class="absolute inset-0 -z-20 lg:hidden">
+      <Image
+        src={heroImage}
+        alt=""
+        widths={[800, 1200, 1800]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[center_35%] opacity-35"
+      />
+    </div>
     <div
       aria-hidden="true"
-      class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-20% via-ink-950/75 via-45% to-ink-950/15"
+      class="pointer-events-none absolute inset-y-0 right-0 -z-20 hidden w-[56%] lg:block"
+      style="clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); mask-image: linear-gradient(to right, transparent 0%, black 20%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%)"
+    >
+      <Image
+        src={heroImage}
+        alt=""
+        widths={[800, 1200, 1800]}
+        sizes="56vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[center_35%]"
+      />
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-15% via-ink-950/80 via-50% to-ink-950/20"
     ></div>
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink-950 to-transparent"
+    ></div>
+    <div class="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
       <div class="max-w-3xl">
         <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
         <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-500 uppercase">

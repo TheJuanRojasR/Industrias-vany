@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import atencionImage from "../../assets/servicios/mantenimiento/atencion.webp";
+import BackLink from "../../components/BackLink.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildServiceSchema } from "../../lib/service-schema";
@@ -66,6 +67,9 @@ const requestSteps = [
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="bg-white">
     <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <div class="mb-8">
+        <BackLink href="/servicios/" label="Volver a servicios" />
+      </div>
       <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-accent-600 uppercase">
         <span aria-hidden="true" class="h-0.5 w-6 rounded-full bg-accent-500"></span>
         Servicio 04 · Mantenimiento y soporte

@@ -14,6 +14,15 @@ const products = await getCollection("products", ({ data }) =>
 );
 
 const sortedProducts = [...products].sort((a, b) => a.data.name.localeCompare(b.data.name, "es"));
+const usedCategories = PRODUCT_CATEGORIES.filter((category) =>
+  products.some((product) => product.data.category === category.slug),
+);
+const usedProductTypes = PRODUCT_TYPES.filter((productType) =>
+  products.some((product) => product.data.productType === productType.slug),
+);
+const usedCoolingTypes = COOLING_TYPES.filter((coolingType) =>
+  products.some((product) => product.data.coolingTypes.includes(coolingType.slug)),
+);
 
 const noindex =
   import.meta.env.DEV || products.length === 0 || products.every(({ data }) => data.sample);
@@ -25,59 +34,76 @@ const heroQuoteUrl = buildWhatsAppUrl(
 
 <BaseLayout
   title="Catálogo de productos"
-  description="Explora las líneas de refrigeración, cocción y mobiliario de Industrias Vany. Todos los productos se cotizan por WhatsApp."
+  description="Explora neveras verticales, horizontales, exhibidoras, vitrinas, barras y planchas industriales de Industrias Vany. Todos los productos se cotizan por WhatsApp."
   noindex={noindex}
 >
-  <section class="relative isolate overflow-hidden bg-gradient-to-br from-steel-100 via-white to-white sm:flex sm:min-h-[491px] sm:items-center lg:min-h-[561px]">
+  <section class="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-ink-950 via-brand-900 to-ink-950 sm:min-h-[491px] lg:min-h-[561px]">
+    <div aria-hidden="true" class="absolute inset-0 -z-20 lg:hidden">
+      <Image
+        src={heroCatalogo}
+        alt=""
+        widths={[800, 1200, 1600]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[60%_center] opacity-35"
+      />
+    </div>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[52%] lg:block"
-      style="clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); mask-image: linear-gradient(to right, transparent 0%, black 18%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%)"
+      class="pointer-events-none absolute inset-y-0 right-0 -z-20 hidden w-[56%] lg:block"
+      style="clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); mask-image: linear-gradient(to right, transparent 0%, black 20%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%)"
     >
       <Image
         src={heroCatalogo}
         alt=""
         widths={[800, 1200, 1600]}
-        sizes="52vw"
+        sizes="56vw"
         loading="eager"
         fetchpriority="high"
-        class="h-full w-full object-cover"
+        class="h-full w-full object-cover object-[60%_center]"
       />
-      <div
-        class="absolute inset-0"
-        style="background: linear-gradient(100deg, #ffffff 0%, #f1f5f9 10%, rgba(241, 245, 249, 0.55) 22%, rgba(241, 245, 249, 0) 40%)"
-      ></div>
     </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 from-15% via-ink-950/80 via-50% to-ink-950/20"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink-950 to-transparent"
+    ></div>
 
-    <div class="mx-auto w-full max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
-      <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
-      <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-600 uppercase">
-        Productos
-      </p>
-      <h1 class="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-ink-950 text-balance sm:text-5xl lg:text-6xl">
-        Equipos industriales en acero inoxidable
-      </h1>
-      <p class="mt-6 max-w-2xl text-base leading-7 text-steel-600 sm:text-lg sm:leading-8">
-        Busca y filtra por categoría, tipo de equipo y tipo de frío. Todos los productos se ofrecen
-        para cotización, sin precios publicados.
-      </p>
-      <a
-        href={heroQuoteUrl ?? withBase("/contacto/")}
-        target={heroQuoteUrl ? "_blank" : undefined}
-        rel={heroQuoteUrl ? "noopener noreferrer" : undefined}
-        class="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
-      >
-        Cotizar por WhatsApp
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
-          <path
-            d="m7 4 6 6-6 6"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </a>
+    <div class="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="max-w-3xl">
+        <div aria-hidden="true" class="h-1 w-16 rounded-full bg-accent-500"></div>
+        <p class="mt-6 text-xs font-semibold tracking-[0.22em] text-accent-500 uppercase">
+          Productos
+        </p>
+        <h1 class="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+          Equipos industriales en acero inoxidable
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-steel-300 sm:text-lg sm:leading-8">
+          Busca y filtra por categoría, tipo de equipo y tipo de frío. Todos los productos se
+          ofrecen para cotización, sin precios publicados.
+        </p>
+        <a
+          href={heroQuoteUrl ?? withBase("/contacto/")}
+          target={heroQuoteUrl ? "_blank" : undefined}
+          rel={heroQuoteUrl ? "noopener noreferrer" : undefined}
+          class="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
+        >
+          Cotizar por WhatsApp
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4 shrink-0">
+            <path
+              d="m7 4 6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -100,9 +126,9 @@ const heroQuoteUrl = buildWhatsAppUrl(
 
     <div class="mt-10">
       <CatalogFilters
-        categories={PRODUCT_CATEGORIES}
-        productTypes={PRODUCT_TYPES}
-        coolingTypes={COOLING_TYPES}
+        categories={usedCategories}
+        productTypes={usedProductTypes}
+        coolingTypes={usedCoolingTypes}
       />
     </div>
 

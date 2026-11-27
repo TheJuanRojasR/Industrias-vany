@@ -27,19 +27,6 @@ export function buildProductSchema(input: {
   };
 }
 
-export function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>): JsonLd {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-}
-
 export function buildFaqSchema(items: ReadonlyArray<{ question: string; answer: string }>): JsonLd {
   return {
     "@context": "https://schema.org",

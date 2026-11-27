@@ -10,6 +10,36 @@ export function normalizeCatalogSearch(value) {
 }
 
 /**
+ * @param {ReadonlyArray<{ slug: string, category: string }>} productTypes
+ * @param {string | undefined | null} category
+ * @returns {string[]}
+ */
+export function getProductTypeSlugsForCategory(productTypes, category) {
+  if (!category) {
+    return productTypes.map((productType) => productType.slug);
+  }
+
+  return productTypes
+    .filter((productType) => productType.category === category)
+    .map((productType) => productType.slug);
+}
+
+/**
+ * @param {ReadonlyArray<{ category: string, coolingTypes: string[] }>} products
+ * @param {string | undefined | null} category
+ * @returns {boolean}
+ */
+export function shouldShowCoolingFilter(products, category) {
+  if (!category) {
+    return true;
+  }
+
+  return products.some(
+    (product) => product.category === category && product.coolingTypes.length > 0,
+  );
+}
+
+/**
  * @param {{ searchText: string, category: string, productType: string, coolingTypes: string[] }} product
  * @param {{ search?: string, category?: string, productType?: string, coolingType?: string }} filters
  * @returns {boolean}

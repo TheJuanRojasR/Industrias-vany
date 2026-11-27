@@ -5,6 +5,7 @@ import equiposImage from "../../assets/servicios/fabricacion-a-medida/equipo-nev
 import heroImage from "../../assets/servicios/fabricacion-a-medida/hero-soldador-taller.webp";
 import estructurasImage from "../../assets/servicios/fabricacion-a-medida/mesones-estructuras.webp";
 import mobiliarioImage from "../../assets/servicios/fabricacion-a-medida/mobiliario-vitrina.webp";
+import BackLink from "../../components/BackLink.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { withBase } from "../../lib/paths";
 import { buildServiceSchema } from "../../lib/service-schema";
@@ -80,6 +81,9 @@ const projectSteps = [
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <section class="bg-white">
     <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <div class="mb-8">
+        <BackLink href="/servicios/" label="Volver a servicios" />
+      </div>
       <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="order-2 overflow-hidden rounded-2xl bg-steel-100 lg:order-1">
           <Image

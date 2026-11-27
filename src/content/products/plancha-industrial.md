@@ -18,10 +18,17 @@ features:
 applications:
   - "Cocinas profesionales"
   - "Restaurantes y comidas rápidas"
-warranty: "1 año por defectos de fabricación."
+warranty: "1 año por defectos o problemas de fabricación. No cubre daños causados por el comprador."
 images:
-  - src: "../../assets/products/real/plancha.webp"
-    alt: "Plancha industrial en acero inoxidable"
+  - src: "../../assets/products/real/producto-05-plancha-1.webp"
+    alt: "Plancha industrial de frente con perillas rojas"
+    caption: "Vista frontal"
+  - src: "../../assets/products/real/producto-05-plancha-2.webp"
+    alt: "Plancha industrial vista en perspectiva"
+    caption: "Vista en perspectiva"
+  - src: "../../assets/products/real/producto-05-plancha-3.webp"
+    alt: "Plancha industrial vista posterior con bandeja recogedora"
+    caption: "Vista posterior"
 ---
 
 Plancha industrial fabricada con mueble en acero inoxidable y superficie en hierro, pensada para cocinas profesionales.

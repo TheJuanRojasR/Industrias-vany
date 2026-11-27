@@ -23,20 +23,6 @@ const webPageSchema = {
 <BaseLayout title={entry.data.title} description={entry.data.description} noindex>
   <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
   <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <nav aria-label="Migas de pan" class="text-sm text-steel-500">
-      <ol class="flex items-center gap-2">
-        <li>
-          <a href={withBase("/")} class="hover:text-steel-950">
-            Inicio
-          </a>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page" class="text-steel-700">
-          Política de privacidad
-        </li>
-      </ol>
-    </nav>
-
     <header class="mt-8 border-b border-steel-200 pb-6">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">Legal</p>
       <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-steel-950 sm:text-4xl">

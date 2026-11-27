@@ -36,6 +36,7 @@ const products = defineCollection({
           z.object({
             src: image(),
             alt: z.string().min(1),
+            caption: z.string().optional(),
           }),
         )
         .default([]),

@@ -1,0 +1,111 @@
+---
+interface Spec {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  specs: Spec[];
+  features: string[];
+}
+
+const { specs, features } = Astro.props;
+
+const tabs = [
+  { id: "specs", label: "Especificaciones", available: specs.length > 0 },
+  { id: "features", label: "Características", available: features.length > 0 },
+].filter((tab) => tab.available);
+
+const activeId = tabs[0]?.id;
+---
+
+{tabs.length > 0 && (
+  <div data-product-tabs>
+    <div
+      role="tablist"
+      aria-label="Detalles del producto"
+      class="flex gap-6 overflow-x-auto border-b border-steel-200 [scrollbar-width:none] sm:gap-8 [&::-webkit-scrollbar]:hidden"
+    >
+      {tabs.map((tab, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${tab.id}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`panel-${tab.id}`}
+          tabindex={index === 0 ? 0 : -1}
+          data-product-tab
+          class:list={[
+            "-mb-px shrink-0 border-b-2 px-0.5 py-3.5 text-sm font-semibold whitespace-nowrap transition-colors sm:py-4",
+            index === 0
+              ? "border-accent-500 text-ink-950"
+              : "border-transparent text-steel-500 hover:text-ink-950",
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-6">
+      {specs.length > 0 && (
+        <div
+          role="tabpanel"
+          id="panel-specs"
+          aria-labelledby="tab-specs"
+          tabindex="0"
+          data-product-panel
+          class:list={[activeId !== "specs" && "hidden"]}
+        >
+          <dl class="grid gap-px overflow-hidden rounded-2xl border border-steel-200 bg-steel-200 sm:grid-cols-2">
+            {specs.map((spec) => (
+              <div class="bg-white px-5 py-4">
+                <dt class="text-xs font-semibold tracking-wide text-steel-500 uppercase">
+                  {spec.label}
+                </dt>
+                <dd class="mt-1 text-sm font-medium text-ink-950">{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
+      {features.length > 0 && (
+        <div
+          role="tabpanel"
+          id="panel-features"
+          aria-labelledby="tab-features"
+          tabindex="0"
+          data-product-panel
+          class:list={[activeId !== "features" && "hidden"]}
+        >
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {features.map((feature) => (
+              <li class="flex gap-3 rounded-xl border border-steel-200 bg-white px-4 py-3.5 text-sm leading-6 text-steel-700">
+                <span
+                  aria-hidden="true"
+                  class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-600"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" class="size-3">
+                    <path
+                      d="m5.5 10.5 3 3 6-6.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+)}
+
+<script>
+  import "../scripts/product-tabs";
+</script>

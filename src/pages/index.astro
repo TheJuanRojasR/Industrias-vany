@@ -69,12 +69,12 @@ const heroSlides = [
 const homeCategories = [
   {
     slug: "refrigeracion",
-    summary: "Neveras verticales, horizontales y vitrinas",
+    summary: "Neveras verticales, horizontales, exhibidoras y vitrinas",
     image: refrigerationImage,
   },
   {
     slug: "coccion",
-    summary: "Freidoras, estufas, planchas y asadores de arepas",
+    summary: "Planchas industriales para cocinas profesionales",
     image: cookingImage,
   },
   {
@@ -83,6 +83,10 @@ const homeCategories = [
     image: mobiliarioImage,
   },
 ] as const;
+
+const visibleHomeCategories = homeCategories.filter((category) =>
+  products.some((product) => product.data.category === category.slug),
+);
 ---
 
 <BaseLayout
@@ -270,10 +274,15 @@ const homeCategories = [
         </h2>
       </div>
 
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {homeCategories.map((category) => (
+      <ul
+        class:list={[
+          "mt-12 grid gap-5 sm:grid-cols-2",
+          visibleHomeCategories.length > 2 && "lg:grid-cols-3",
+        ]}
+      >
+        {visibleHomeCategories.map((category) => (
           <CategoryCard
-            href={`/categorias/${category.slug}/`}
+            href={`/productos/?categoria=${category.slug}`}
             name={getCategoryName(category.slug)}
             summary={category.summary}
             image={category.image}
