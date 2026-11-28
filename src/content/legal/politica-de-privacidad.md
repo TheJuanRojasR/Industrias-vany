@@ -37,7 +37,7 @@ Podemos recolectar las siguientes categorías de datos:
 
 - **Datos de identificación y contacto:** nombre, empresa, ciudad, teléfono, número de WhatsApp y correo electrónico.
 - **Datos de la solicitud:** producto o servicio de interés, mensaje, especificaciones, medidas, archivos o referencias que el titular decida compartir.
-- **Datos de navegación:** el sitio no utiliza cookies ni herramientas de analítica que identifiquen personalmente al visitante.
+- **Datos de navegación:** información técnica y agregada sobre las visitas y el rendimiento del sitio, como páginas vistas, procedencia de la visita, país, tipo de dispositivo y métricas de rendimiento. No permite identificar personalmente al visitante.
 - **Datos de comunicación:** contenido de las conversaciones que el titular inicie por WhatsApp, correo electrónico o teléfono.
 
 No recolectamos datos sensibles ni datos de menores de edad. Si el titular comparte información de un tercero, declara contar con su autorización.
@@ -106,7 +106,8 @@ Ningún sistema es completamente infalible. Si ocurre un incidente de seguridad 
 
 Para operar el sitio y atender las solicitudes, Industrias Vany puede apoyarse en proveedores como:
 
-- Servicios de hosting estático, incluido GitHub Pages.
+- Servicios de hosting estático y distribución de contenido, incluido Cloudflare Pages.
+- Servicios de analítica web agregada, incluido Cloudflare Web Analytics.
 - Servicios de correo electrónico, incluido Gmail.
 - WhatsApp y demás servicios de Meta, cuando el titular inicia una conversación.
 
@@ -116,9 +117,11 @@ Los enlaces a WhatsApp llevan a un servicio externo. El tratamiento de los datos
 
 ## 12. Cookies y analítica
 
-La versión inicial del sitio no utiliza cookies ni herramientas de analítica que identifican personalmente al visitante. No se utilizan cookies publicitarias ni se elaboran perfiles individuales.
+El sitio no utiliza cookies propias ni de terceros con fines publicitarios, no elabora perfiles individuales y no rastrea la actividad del visitante entre sitios web.
 
-Si en el futuro se incorporan cookies o herramientas que recopilen datos personales, se actualizará esta política y se solicitará el consentimiento correspondiente.
+Para medir el tráfico y el rendimiento se utiliza **Cloudflare Web Analytics**, un servicio de analítica agregada que no emplea cookies ni almacenamiento local del navegador, no identifica personalmente a los visitantes y no los rastrea en el tiempo mediante su dirección IP, agente de usuario u otros atributos. Este servicio recopila información técnica agregada, como páginas vistas, procedencia de la visita, país, tipo de dispositivo y métricas de rendimiento (Core Web Vitals).
+
+Al no utilizar cookies ni recopilar datos personales, esta analítica no requiere un banner de consentimiento de cookies. Si en el futuro se incorporan cookies u otras herramientas que recopilen datos personales, se actualizará esta política y se solicitará el consentimiento correspondiente.
 
 ## 13. Menores de edad
 
