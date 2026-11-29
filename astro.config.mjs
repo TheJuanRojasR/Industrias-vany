@@ -9,7 +9,11 @@ const repository = env.GITHUB_REPOSITORY?.split("/")[1] ?? "industrias-vany";
 const isGitHubPages = Boolean(env.GITHUB_ACTIONS || env.GITHUB_REPOSITORY_OWNER);
 
 const SITE_URL = env.SITE_URL ?? `https://${owner}.github.io`;
-const BASE_PATH = env.BASE_PATH ?? (isGitHubPages ? `/${repository}/` : "/");
+const rawBase = env.BASE_PATH ?? (isGitHubPages ? `/${repository}` : "/");
+// Normalize to exactly one leading and trailing slash so the base always
+// matches the Pages path, regardless of how the repository is named or cased.
+const normalizedBase = rawBase.replace(/^\/+|\/+$/g, "");
+const BASE_PATH = normalizedBase ? `/${normalizedBase}/` : "/";
 
 export default defineConfig({
   site: SITE_URL,
