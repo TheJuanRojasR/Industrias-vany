@@ -106,7 +106,7 @@ Ningún sistema es completamente infalible. Si ocurre un incidente de seguridad 
 
 Para operar el sitio y atender las solicitudes, Industrias Vany puede apoyarse en proveedores como:
 
-- Servicios de hosting estático y distribución de contenido, incluido Cloudflare Pages.
+- Servicios de hosting estático y distribución de contenido, incluido Cloudflare Workers.
 - Servicios de analítica web agregada, incluido Cloudflare Web Analytics.
 - Servicios de correo electrónico, incluido Gmail.
 - WhatsApp y demás servicios de Meta, cuando el titular inicia una conversación.

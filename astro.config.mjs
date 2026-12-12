@@ -4,14 +4,9 @@ import { env } from "node:process";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-const owner = env.GITHUB_REPOSITORY_OWNER ?? "usuario";
-const repository = env.GITHUB_REPOSITORY?.split("/")[1] ?? "industrias-vany";
-const isGitHubPages = Boolean(env.GITHUB_ACTIONS || env.GITHUB_REPOSITORY_OWNER);
-
-const SITE_URL = env.SITE_URL ?? `https://${owner}.github.io`;
-const rawBase = env.BASE_PATH ?? (isGitHubPages ? `/${repository}` : "/");
-// Normalize to exactly one leading and trailing slash so the base always
-// matches the Pages path, regardless of how the repository is named or cased.
+const SITE_URL = env.SITE_URL ?? "https://industriasvany.com";
+const rawBase = env.BASE_PATH ?? "/";
+// Normalize to exactly one leading and trailing slash.
 const normalizedBase = rawBase.replace(/^\/+|\/+$/g, "");
 const BASE_PATH = normalizedBase ? `/${normalizedBase}/` : "/";
 
